@@ -1,0 +1,12 @@
+OK vector:prefix-collision-directories: files=3 piece_length=262144 ih1=4c503926912c07f85a763847dc7eb6b2ad8433eb ih2=8eae61c5aa5cc027acef54a31b4ad882aa6b8ff794603b244361f4e435fe6f36
+PASS prefix-collision-directories (v1.0): ih1=4c503926912c... ih2=8eae61c5aa5c... files=3
+OK vector:sibling-dir-vs-file-and-padding: files=4 piece_length=262144 ih1=1490d9d07e3628f970f435d5d042b9a700ffebd4 ih2=970d452cbd09e54fc0978408f807628b16251d5813f173b9b081a5460e365545
+PASS sibling-dir-vs-file-and-padding (v1.0): ih1=1490d9d07e36... ih2=970d452cbd09... files=4
+OK vector:trailing-zero-byte-files: files=3 piece_length=262144 ih1=2a33962afd64f239fe7b60d6af5cbe5f283ae2da ih2=8de742ada4fabbbca38b7725d6ccb48a92f52135da82b204c74d036c387c38fc
+PASS trailing-zero-byte-files (v1.0): ih1=2a33962afd64... ih2=8de742ada4fa... files=3
+OK vector:multi-piece-bep52-merkle: files=2 piece_length=262144 ih1=f1c949023379dd7a3836c6ce4f7936fd6b5e7fa5 ih2=9a585724b2a26af6a1a31697a37e993f73f785c32c34f9ccd7f4d19d620c2715
+PASS multi-piece-bep52-merkle (v1.0): ih1=f1c949023379... ih2=9a585724b2a2... files=2
+OK vector:packing-standard-v1.1-golden: files=2 piece_length=262144 ih1=74315edc8eadb7c1473b4d10134190175f932a36 ih2=d0ec013e7d72f63c5e181f81e1d0defffdb2a0343fb1d72621c678af412d0815
+PASS packing-standard-v1.1-golden (v1.1): ih1=74315edc8ead... ih2=d0ec013e7d72... files=2
+OK vector:packing-standard-v1.1-single-file: files=1 piece_length=262144 ih1=eada3abb3398ca4d5619fa51584db235fc7d80a6 ih2=8793f686cf8aec2134233b1c4eb854e10c9d013d898378e7c130445036ebecf7
+PASS packing-standard-v1.1-single-file (v1.1): ih1=eada3abb3398... ih2=8793f686cf8a... files=1

@@ -1,0 +1,2764 @@
+{
+  "stats": {
+    "region": "us-east",
+    "strategy": "endangered-first",
+    "used_bytes": 2730000000000,
+    "storage_budget_bytes": 3000000000000,
+    "disk_total_bytes": 4000000000000,
+    "disk_free_bytes": 730000000000,
+    "disk_used_bytes": 3270000000000,
+    "min_free_disk_bytes": 10000000000,
+    "max_upload_bps": 375000,
+    "catalog_seeding": true,
+    "nat_status": {
+      "external_reachable": "open",
+      "listen_port": 6881
+    },
+    "trackers": [
+      {
+        "scheme": "udp",
+        "source": "default",
+        "status": "active",
+        "torrent_count": 10
+      },
+      {
+        "scheme": "https",
+        "source": "custom",
+        "status": "configured",
+        "torrent_count": 0
+      }
+    ],
+    "adopted": [
+      {
+        "repo_id": "Qwen/Qwen3-32B",
+        "repo_type": "Model",
+        "tier": 0,
+        "full": true,
+        "size_bytes": 66000000000,
+        "endangered": true,
+        "rescued": false
+      },
+      {
+        "repo_id": "deepseek-ai/DeepSeek-R1",
+        "repo_type": "Model",
+        "tier": 0,
+        "full": true,
+        "size_bytes": 685000000000,
+        "endangered": false,
+        "rescued": true
+      },
+      {
+        "repo_id": "HuggingFaceFW/FineWeb",
+        "repo_type": "Dataset",
+        "tier": 1,
+        "full": false,
+        "size_bytes": 320000000000,
+        "endangered": true,
+        "rescued": false
+      },
+      {
+        "repo_id": "mistralai/Mistral-7B-v0.3",
+        "repo_type": "Model",
+        "tier": 1,
+        "full": true,
+        "size_bytes": 15000000000,
+        "endangered": false,
+        "rescued": false
+      },
+      {
+        "repo_id": "meta-llama/Llama-3.1-70B",
+        "repo_type": "Model",
+        "tier": 0,
+        "full": true,
+        "size_bytes": 141000000000,
+        "endangered": false,
+        "rescued": true
+      },
+      {
+        "repo_id": "google/gemma-2-27b",
+        "repo_type": "Model",
+        "tier": 1,
+        "full": true,
+        "size_bytes": 55000000000,
+        "endangered": false,
+        "rescued": false
+      },
+      {
+        "repo_id": "allenai/Dolma",
+        "repo_type": "Dataset",
+        "tier": 0,
+        "full": false,
+        "size_bytes": 780000000000,
+        "endangered": true,
+        "rescued": false
+      },
+      {
+        "repo_id": "bigcode/The-Stack",
+        "repo_type": "Dataset",
+        "tier": 1,
+        "full": false,
+        "size_bytes": 520000000000,
+        "endangered": false,
+        "rescued": false
+      },
+      {
+        "repo_id": "Qwen/Qwen2.5-72B",
+        "repo_type": "Model",
+        "tier": 2,
+        "full": true,
+        "size_bytes": 146000000000,
+        "endangered": false,
+        "rescued": false
+      },
+      {
+        "repo_id": "BAAI/bge-m3",
+        "repo_type": "Model",
+        "tier": 2,
+        "full": true,
+        "size_bytes": 2000000000,
+        "endangered": false,
+        "rescued": false
+      }
+    ],
+    "milestones": [
+      {
+        "name": "Quiet Guardian",
+        "description": "Preserve a Tier 0 or endangered archive",
+        "earned": true
+      },
+      {
+        "name": "Small but Mighty",
+        "description": "Upload twice your storage and at least 50 GB",
+        "earned": true
+      },
+      {
+        "name": "Terabyte Club",
+        "description": "Deliver 1 TB to the swarm",
+        "earned": true
+      },
+      {
+        "name": "First Rescue",
+        "description": "Hold a rescued archive",
+        "earned": true
+      },
+      {
+        "name": "Dependable",
+        "description": "Transfer data on seven distinct UTC days",
+        "earned": true
+      },
+      {
+        "name": "100 GB Club",
+        "description": "Upload 100 GB",
+        "earned": true
+      },
+      {
+        "name": "First Seed",
+        "description": "Record a positive upload",
+        "earned": true
+      },
+      {
+        "name": "Hello, Swarm",
+        "description": "Adopt your first archive",
+        "earned": true
+      },
+      {
+        "name": "Heavy Hauler",
+        "description": "Deliver 10 TB to the swarm",
+        "earned": false
+      }
+    ],
+    "next_milestone": {
+      "name": "Heavy Hauler",
+      "percent": 83.2
+    },
+    "stats": {
+      "active_days": 342,
+      "lifetime_uploaded": 8320000000000,
+      "lifetime_downloaded": 2600000000000,
+      "active_peers": 24,
+      "active_torrents": 10,
+      "today_uploaded": 2640000000,
+      "today_downloaded": 460000000,
+      "last_7d_uploaded": 139640000000,
+      "last_30d_uploaded": 523561029737,
+      "upload_rate_bps": 330000,
+      "download_rate_bps": 47500,
+      "recent_daily": [
+        {
+          "date": "2026-12-06",
+          "uploaded": 18000000000,
+          "downloaded": 344353604
+        },
+        {
+          "date": "2026-12-07",
+          "uploaded": 21000000000,
+          "downloaded": 1183908809
+        },
+        {
+          "date": "2026-12-08",
+          "uploaded": 27000000000,
+          "downloaded": 1884285494
+        },
+        {
+          "date": "2026-12-09",
+          "uploaded": 16000000000,
+          "downloaded": 1915452547
+        },
+        {
+          "date": "2026-12-10",
+          "uploaded": 22000000000,
+          "downloaded": 1253823363
+        },
+        {
+          "date": "2026-12-11",
+          "uploaded": 29000000000,
+          "downloaded": 400105718
+        },
+        {
+          "date": "2026-12-12",
+          "uploaded": 24000000000,
+          "downloaded": 376106
+        },
+        {
+          "date": "2026-12-13",
+          "uploaded": 19000000000,
+          "downloaded": 357141928
+        },
+        {
+          "date": "2026-12-14",
+          "uploaded": 24000000000,
+          "downloaded": 1200409922
+        },
+        {
+          "date": "2026-12-15",
+          "uploaded": 26000000000,
+          "downloaded": 1892011683
+        },
+        {
+          "date": "2026-12-16",
+          "uploaded": 18000000000,
+          "downloaded": 1908556785
+        },
+        {
+          "date": "2026-12-17",
+          "uploaded": 27000000000,
+          "downloaded": 1237524226
+        },
+        {
+          "date": "2026-12-18",
+          "uploaded": 23000000000,
+          "downloaded": 386738068
+        },
+        {
+          "date": "2026-12-19",
+          "uploaded": 2640000000,
+          "downloaded": 56314
+        }
+      ],
+      "recent_rates": [
+        {
+          "timestamp": "2026-12-19T03:45:00.000Z",
+          "upload_rate_bps": 210086.79850118316,
+          "download_rate_bps": 95791.81479676247
+        },
+        {
+          "timestamp": "2026-12-19T03:45:05.000Z",
+          "upload_rate_bps": 310915.3886427481,
+          "download_rate_bps": 101179.59596834546
+        },
+        {
+          "timestamp": "2026-12-19T03:45:10.000Z",
+          "upload_rate_bps": 293339.33794095326,
+          "download_rate_bps": 100559.95050024863
+        },
+        {
+          "timestamp": "2026-12-19T03:45:15.000Z",
+          "upload_rate_bps": 259356.3350866625,
+          "download_rate_bps": 81445.26206216574
+        },
+        {
+          "timestamp": "2026-12-19T03:45:20.000Z",
+          "upload_rate_bps": 286843.3913457282,
+          "download_rate_bps": 84984.23404274217
+        },
+        {
+          "timestamp": "2026-12-19T03:45:25.000Z",
+          "upload_rate_bps": 241145.95216893163,
+          "download_rate_bps": 65333.769181469645
+        },
+        {
+          "timestamp": "2026-12-19T03:45:30.000Z",
+          "upload_rate_bps": 249835.32916469238,
+          "download_rate_bps": 69012.08224212253
+        },
+        {
+          "timestamp": "2026-12-19T03:45:35.000Z",
+          "upload_rate_bps": 242035.62222493184,
+          "download_rate_bps": 65249.08341045453
+        },
+        {
+          "timestamp": "2026-12-19T03:45:40.000Z",
+          "upload_rate_bps": 235115.18144778302,
+          "download_rate_bps": 46015.1454969809
+        },
+        {
+          "timestamp": "2026-12-19T03:45:45.000Z",
+          "upload_rate_bps": 242549.1443335124,
+          "download_rate_bps": 55760.57664345384
+        },
+        {
+          "timestamp": "2026-12-19T03:45:50.000Z",
+          "upload_rate_bps": 290650.9069809874,
+          "download_rate_bps": 54357.472037946005
+        },
+        {
+          "timestamp": "2026-12-19T03:45:55.000Z",
+          "upload_rate_bps": 297111.0013736113,
+          "download_rate_bps": 63250.97577505942
+        },
+        {
+          "timestamp": "2026-12-19T03:46:00.000Z",
+          "upload_rate_bps": 295897.3802735692,
+          "download_rate_bps": 48384.08824691748
+        },
+        {
+          "timestamp": "2026-12-19T03:46:05.000Z",
+          "upload_rate_bps": 341901.4491562076,
+          "download_rate_bps": 46433.49949609834
+        },
+        {
+          "timestamp": "2026-12-19T03:46:10.000Z",
+          "upload_rate_bps": 289776.4564583195,
+          "download_rate_bps": 57186.875750806175
+        },
+        {
+          "timestamp": "2026-12-19T03:46:15.000Z",
+          "upload_rate_bps": 313811.3788484701,
+          "download_rate_bps": 59780.8258817928
+        },
+        {
+          "timestamp": "2026-12-19T03:46:20.000Z",
+          "upload_rate_bps": 335470.4628976892,
+          "download_rate_bps": 51823.71685489656
+        },
+        {
+          "timestamp": "2026-12-19T03:46:25.000Z",
+          "upload_rate_bps": 340973.0215623518,
+          "download_rate_bps": 40471.96352521054
+        },
+        {
+          "timestamp": "2026-12-19T03:46:30.000Z",
+          "upload_rate_bps": 294117.37515872595,
+          "download_rate_bps": 46095.585373239934
+        },
+        {
+          "timestamp": "2026-12-19T03:46:35.000Z",
+          "upload_rate_bps": 280148.0796244469,
+          "download_rate_bps": 39751.87390653903
+        },
+        {
+          "timestamp": "2026-12-19T03:46:40.000Z",
+          "upload_rate_bps": 236160.64936937223,
+          "download_rate_bps": 47522.693920762875
+        },
+        {
+          "timestamp": "2026-12-19T03:46:45.000Z",
+          "upload_rate_bps": 221977.84314445825,
+          "download_rate_bps": 43166.164248483976
+        },
+        {
+          "timestamp": "2026-12-19T03:46:50.000Z",
+          "upload_rate_bps": 157107.34881567472,
+          "download_rate_bps": 43191.59502540601
+        },
+        {
+          "timestamp": "2026-12-19T03:46:55.000Z",
+          "upload_rate_bps": 218717.11224103082,
+          "download_rate_bps": 38151.93229341085
+        },
+        {
+          "timestamp": "2026-12-19T03:47:00.000Z",
+          "upload_rate_bps": 164011.3989063361,
+          "download_rate_bps": 38890.37247391197
+        },
+        {
+          "timestamp": "2026-12-19T03:47:05.000Z",
+          "upload_rate_bps": 249537.02769297766,
+          "download_rate_bps": 38444.4628798896
+        },
+        {
+          "timestamp": "2026-12-19T03:47:10.000Z",
+          "upload_rate_bps": 269207.3888330742,
+          "download_rate_bps": 18987.897173249905
+        },
+        {
+          "timestamp": "2026-12-19T03:47:15.000Z",
+          "upload_rate_bps": 277304.2487432541,
+          "download_rate_bps": 21585.48822898564
+        },
+        {
+          "timestamp": "2026-12-19T03:47:20.000Z",
+          "upload_rate_bps": 218192.0527004691,
+          "download_rate_bps": 29585.613352789398
+        },
+        {
+          "timestamp": "2026-12-19T03:47:25.000Z",
+          "upload_rate_bps": 266287.27962267335,
+          "download_rate_bps": 30083.561679451377
+        },
+        {
+          "timestamp": "2026-12-19T03:47:30.000Z",
+          "upload_rate_bps": 262237.624333808,
+          "download_rate_bps": 27533.21720152461
+        },
+        {
+          "timestamp": "2026-12-19T03:47:35.000Z",
+          "upload_rate_bps": 304154.46343247325,
+          "download_rate_bps": 31617.612740553857
+        },
+        {
+          "timestamp": "2026-12-19T03:47:40.000Z",
+          "upload_rate_bps": 328195.5230681953,
+          "download_rate_bps": 35160.79743764089
+        },
+        {
+          "timestamp": "2026-12-19T03:47:45.000Z",
+          "upload_rate_bps": 271240.3535796515,
+          "download_rate_bps": 27564.59802517291
+        },
+        {
+          "timestamp": "2026-12-19T03:47:50.000Z",
+          "upload_rate_bps": 344017.77561168646,
+          "download_rate_bps": 37063.72989592202
+        },
+        {
+          "timestamp": "2026-12-19T03:47:55.000Z",
+          "upload_rate_bps": 265816.57962831605,
+          "download_rate_bps": 35916.66281107089
+        },
+        {
+          "timestamp": "2026-12-19T03:48:00.000Z",
+          "upload_rate_bps": 265058.8699830197,
+          "download_rate_bps": 34087.31322797938
+        },
+        {
+          "timestamp": "2026-12-19T03:48:05.000Z",
+          "upload_rate_bps": 332094.5885818715,
+          "download_rate_bps": 39149.804150199976
+        },
+        {
+          "timestamp": "2026-12-19T03:48:10.000Z",
+          "upload_rate_bps": 307926.60867980163,
+          "download_rate_bps": 27338.50052858089
+        },
+        {
+          "timestamp": "2026-12-19T03:48:15.000Z",
+          "upload_rate_bps": 284612.0110918636,
+          "download_rate_bps": 34916.14183875618
+        },
+        {
+          "timestamp": "2026-12-19T03:48:20.000Z",
+          "upload_rate_bps": 299891.9365887935,
+          "download_rate_bps": 39632.23393398409
+        },
+        {
+          "timestamp": "2026-12-19T03:48:25.000Z",
+          "upload_rate_bps": 330403.94717208727,
+          "download_rate_bps": 33114.373873177086
+        },
+        {
+          "timestamp": "2026-12-19T03:48:30.000Z",
+          "upload_rate_bps": 346303.9096450057,
+          "download_rate_bps": 52059.30822838771
+        },
+        {
+          "timestamp": "2026-12-19T03:48:35.000Z",
+          "upload_rate_bps": 297717.572348344,
+          "download_rate_bps": 38280.29778213319
+        },
+        {
+          "timestamp": "2026-12-19T03:48:40.000Z",
+          "upload_rate_bps": 346740.34532472567,
+          "download_rate_bps": 46236.83437027289
+        },
+        {
+          "timestamp": "2026-12-19T03:48:45.000Z",
+          "upload_rate_bps": 373263.2116049172,
+          "download_rate_bps": 42159.1628662503
+        },
+        {
+          "timestamp": "2026-12-19T03:48:50.000Z",
+          "upload_rate_bps": 317559.7628662005,
+          "download_rate_bps": 57021.074854662875
+        },
+        {
+          "timestamp": "2026-12-19T03:48:55.000Z",
+          "upload_rate_bps": 315444.35209723876,
+          "download_rate_bps": 45024.048789942404
+        },
+        {
+          "timestamp": "2026-12-19T03:49:00.000Z",
+          "upload_rate_bps": 304792.1675220732,
+          "download_rate_bps": 42977.77605820196
+        },
+        {
+          "timestamp": "2026-12-19T03:49:05.000Z",
+          "upload_rate_bps": 230507.8603478161,
+          "download_rate_bps": 55513.45513922423
+        },
+        {
+          "timestamp": "2026-12-19T03:49:10.000Z",
+          "upload_rate_bps": 282406.6407212403,
+          "download_rate_bps": 63758.042430729896
+        },
+        {
+          "timestamp": "2026-12-19T03:49:15.000Z",
+          "upload_rate_bps": 221275.08469518743,
+          "download_rate_bps": 47198.95446571262
+        },
+        {
+          "timestamp": "2026-12-19T03:49:20.000Z",
+          "upload_rate_bps": 201733.86650912097,
+          "download_rate_bps": 52017.28421177396
+        },
+        {
+          "timestamp": "2026-12-19T03:49:25.000Z",
+          "upload_rate_bps": 127111.23435933013,
+          "download_rate_bps": 49611.92794922679
+        },
+        {
+          "timestamp": "2026-12-19T03:49:30.000Z",
+          "upload_rate_bps": 135815.3020875324,
+          "download_rate_bps": 40354.28831651596
+        },
+        {
+          "timestamp": "2026-12-19T03:49:35.000Z",
+          "upload_rate_bps": 196018.58605897825,
+          "download_rate_bps": 40268.218260727124
+        },
+        {
+          "timestamp": "2026-12-19T03:49:40.000Z",
+          "upload_rate_bps": 186561.88538896604,
+          "download_rate_bps": 42530.90258183929
+        },
+        {
+          "timestamp": "2026-12-19T03:49:45.000Z",
+          "upload_rate_bps": 165628.29698205774,
+          "download_rate_bps": 43668.37863855008
+        },
+        {
+          "timestamp": "2026-12-19T03:49:50.000Z",
+          "upload_rate_bps": 142449.65471152708,
+          "download_rate_bps": 50918.668666631704
+        },
+        {
+          "timestamp": "2026-12-19T03:49:55.000Z",
+          "upload_rate_bps": 163704.45524700527,
+          "download_rate_bps": 30116.06861578202
+        },
+        {
+          "timestamp": "2026-12-19T03:50:00.000Z",
+          "upload_rate_bps": 228105.53624331267,
+          "download_rate_bps": 45315.755047668885
+        },
+        {
+          "timestamp": "2026-12-19T03:50:05.000Z",
+          "upload_rate_bps": 230613.7923942019,
+          "download_rate_bps": 36181.807990219015
+        },
+        {
+          "timestamp": "2026-12-19T03:50:10.000Z",
+          "upload_rate_bps": 231842.8662085911,
+          "download_rate_bps": 39630.12370298308
+        },
+        {
+          "timestamp": "2026-12-19T03:50:15.000Z",
+          "upload_rate_bps": 234718.33931193623,
+          "download_rate_bps": 45729.97937407368
+        },
+        {
+          "timestamp": "2026-12-19T03:50:20.000Z",
+          "upload_rate_bps": 209634.81261962387,
+          "download_rate_bps": 38396.65244234251
+        },
+        {
+          "timestamp": "2026-12-19T03:50:25.000Z",
+          "upload_rate_bps": 233245.1106529264,
+          "download_rate_bps": 47684.72702726868
+        },
+        {
+          "timestamp": "2026-12-19T03:50:30.000Z",
+          "upload_rate_bps": 180693.37036998317,
+          "download_rate_bps": 57205.402112411175
+        },
+        {
+          "timestamp": "2026-12-19T03:50:35.000Z",
+          "upload_rate_bps": 163594.6759981337,
+          "download_rate_bps": 59265.90660792166
+        },
+        {
+          "timestamp": "2026-12-19T03:50:40.000Z",
+          "upload_rate_bps": 155279.8344008501,
+          "download_rate_bps": 87714.8941748263
+        },
+        {
+          "timestamp": "2026-12-19T03:50:45.000Z",
+          "upload_rate_bps": 212240.4328815694,
+          "download_rate_bps": 92898.92798734925
+        },
+        {
+          "timestamp": "2026-12-19T03:50:50.000Z",
+          "upload_rate_bps": 190665.9082354693,
+          "download_rate_bps": 98661.56223342042
+        },
+        {
+          "timestamp": "2026-12-19T03:50:55.000Z",
+          "upload_rate_bps": 176184.9083286858,
+          "download_rate_bps": 84247.1217904474
+        },
+        {
+          "timestamp": "2026-12-19T03:51:00.000Z",
+          "upload_rate_bps": 232610.83335904646,
+          "download_rate_bps": 76625.63444312551
+        },
+        {
+          "timestamp": "2026-12-19T03:51:05.000Z",
+          "upload_rate_bps": 247605.69041299864,
+          "download_rate_bps": 61396.14315989259
+        },
+        {
+          "timestamp": "2026-12-19T03:51:10.000Z",
+          "upload_rate_bps": 220760.24178445866,
+          "download_rate_bps": 65433.47400062316
+        },
+        {
+          "timestamp": "2026-12-19T03:51:15.000Z",
+          "upload_rate_bps": 245545.60587579498,
+          "download_rate_bps": 39962.828231155865
+        },
+        {
+          "timestamp": "2026-12-19T03:51:20.000Z",
+          "upload_rate_bps": 218122.6960216346,
+          "download_rate_bps": 52648.0524232766
+        },
+        {
+          "timestamp": "2026-12-19T03:51:25.000Z",
+          "upload_rate_bps": 207975.06868628212,
+          "download_rate_bps": 40706.88410555976
+        },
+        {
+          "timestamp": "2026-12-19T03:51:30.000Z",
+          "upload_rate_bps": 261158.8348342581,
+          "download_rate_bps": 46081.84615116059
+        },
+        {
+          "timestamp": "2026-12-19T03:51:35.000Z",
+          "upload_rate_bps": 223889.41086104733,
+          "download_rate_bps": 43388.51303553786
+        },
+        {
+          "timestamp": "2026-12-19T03:51:40.000Z",
+          "upload_rate_bps": 173612.82300524783,
+          "download_rate_bps": 48997.70580161022
+        },
+        {
+          "timestamp": "2026-12-19T03:51:45.000Z",
+          "upload_rate_bps": 176561.441713358,
+          "download_rate_bps": 37643.58758728866
+        },
+        {
+          "timestamp": "2026-12-19T03:51:50.000Z",
+          "upload_rate_bps": 109177.90160322444,
+          "download_rate_bps": 45321.06562104575
+        },
+        {
+          "timestamp": "2026-12-19T03:51:55.000Z",
+          "upload_rate_bps": 153432.28487892592,
+          "download_rate_bps": 55350.062445598836
+        },
+        {
+          "timestamp": "2026-12-19T03:52:00.000Z",
+          "upload_rate_bps": 120299.58504290502,
+          "download_rate_bps": 59211.86534403468
+        },
+        {
+          "timestamp": "2026-12-19T03:52:05.000Z",
+          "upload_rate_bps": 129196.40600261578,
+          "download_rate_bps": 55735.79833382683
+        },
+        {
+          "timestamp": "2026-12-19T03:52:10.000Z",
+          "upload_rate_bps": 132866.40073727682,
+          "download_rate_bps": 50105.17014782404
+        },
+        {
+          "timestamp": "2026-12-19T03:52:15.000Z",
+          "upload_rate_bps": 92204.98699997494,
+          "download_rate_bps": 52885.7015472471
+        },
+        {
+          "timestamp": "2026-12-19T03:52:20.000Z",
+          "upload_rate_bps": 61699.130674188185,
+          "download_rate_bps": 52279.38101320195
+        },
+        {
+          "timestamp": "2026-12-19T03:52:25.000Z",
+          "upload_rate_bps": 92869.97279581337,
+          "download_rate_bps": 50025.95518235151
+        },
+        {
+          "timestamp": "2026-12-19T03:52:30.000Z",
+          "upload_rate_bps": 164466.00884676146,
+          "download_rate_bps": 54775.123934189054
+        },
+        {
+          "timestamp": "2026-12-19T03:52:35.000Z",
+          "upload_rate_bps": 85830.32729784443,
+          "download_rate_bps": 42801.711502006554
+        },
+        {
+          "timestamp": "2026-12-19T03:52:40.000Z",
+          "upload_rate_bps": 102823.05802909605,
+          "download_rate_bps": 45508.24116396317
+        },
+        {
+          "timestamp": "2026-12-19T03:52:45.000Z",
+          "upload_rate_bps": 176310.18019000714,
+          "download_rate_bps": 41182.09684240322
+        },
+        {
+          "timestamp": "2026-12-19T03:52:50.000Z",
+          "upload_rate_bps": 120287.65647115119,
+          "download_rate_bps": 55958.77385953026
+        },
+        {
+          "timestamp": "2026-12-19T03:52:55.000Z",
+          "upload_rate_bps": 82496.66822408857,
+          "download_rate_bps": 56966.60324256085
+        },
+        {
+          "timestamp": "2026-12-19T03:53:00.000Z",
+          "upload_rate_bps": 169210.5109211194,
+          "download_rate_bps": 54532.587633448304
+        },
+        {
+          "timestamp": "2026-12-19T03:53:05.000Z",
+          "upload_rate_bps": 83950.22674167038,
+          "download_rate_bps": 46674.46035941082
+        },
+        {
+          "timestamp": "2026-12-19T03:53:10.000Z",
+          "upload_rate_bps": 92278.1419298779,
+          "download_rate_bps": 44847.10439262227
+        },
+        {
+          "timestamp": "2026-12-19T03:53:15.000Z",
+          "upload_rate_bps": 139196.355266887,
+          "download_rate_bps": 37816.7978799365
+        },
+        {
+          "timestamp": "2026-12-19T03:53:20.000Z",
+          "upload_rate_bps": 144226.6596569609,
+          "download_rate_bps": 39658.728920775175
+        },
+        {
+          "timestamp": "2026-12-19T03:53:25.000Z",
+          "upload_rate_bps": 123574.34551630802,
+          "download_rate_bps": 21310.84218568507
+        },
+        {
+          "timestamp": "2026-12-19T03:53:30.000Z",
+          "upload_rate_bps": 132010.559795895,
+          "download_rate_bps": 29236.983923286505
+        },
+        {
+          "timestamp": "2026-12-19T03:53:35.000Z",
+          "upload_rate_bps": 250670.22001446522,
+          "download_rate_bps": 34908.429444446454
+        },
+        {
+          "timestamp": "2026-12-19T03:53:40.000Z",
+          "upload_rate_bps": 205638.264036264,
+          "download_rate_bps": 22662.70391728707
+        },
+        {
+          "timestamp": "2026-12-19T03:53:45.000Z",
+          "upload_rate_bps": 216976.86813757487,
+          "download_rate_bps": 21319.605766484
+        },
+        {
+          "timestamp": "2026-12-19T03:53:50.000Z",
+          "upload_rate_bps": 245351.75892910062,
+          "download_rate_bps": 15451.93300429552
+        },
+        {
+          "timestamp": "2026-12-19T03:53:55.000Z",
+          "upload_rate_bps": 286073.1436309485,
+          "download_rate_bps": 15086.91993856129
+        },
+        {
+          "timestamp": "2026-12-19T03:54:00.000Z",
+          "upload_rate_bps": 274949.59639948566,
+          "download_rate_bps": 28681.37690455163
+        },
+        {
+          "timestamp": "2026-12-19T03:54:05.000Z",
+          "upload_rate_bps": 234931.38512261634,
+          "download_rate_bps": 25836.904728986377
+        },
+        {
+          "timestamp": "2026-12-19T03:54:10.000Z",
+          "upload_rate_bps": 213873.90373763876,
+          "download_rate_bps": 24818.841150236498
+        },
+        {
+          "timestamp": "2026-12-19T03:54:15.000Z",
+          "upload_rate_bps": 264595.2402188567,
+          "download_rate_bps": 15183.7100662021
+        },
+        {
+          "timestamp": "2026-12-19T03:54:20.000Z",
+          "upload_rate_bps": 180802.80233818392,
+          "download_rate_bps": 22604.303819969577
+        },
+        {
+          "timestamp": "2026-12-19T03:54:25.000Z",
+          "upload_rate_bps": 248842.93184120845,
+          "download_rate_bps": 20825.637500598335
+        },
+        {
+          "timestamp": "2026-12-19T03:54:30.000Z",
+          "upload_rate_bps": 220090.5756180289,
+          "download_rate_bps": 23858.349498459902
+        },
+        {
+          "timestamp": "2026-12-19T03:54:35.000Z",
+          "upload_rate_bps": 179545.20603754377,
+          "download_rate_bps": 36893.60401252145
+        },
+        {
+          "timestamp": "2026-12-19T03:54:40.000Z",
+          "upload_rate_bps": 224781.4428453415,
+          "download_rate_bps": 27685.465922696363
+        },
+        {
+          "timestamp": "2026-12-19T03:54:45.000Z",
+          "upload_rate_bps": 205986.2509219679,
+          "download_rate_bps": 30126.492468045257
+        },
+        {
+          "timestamp": "2026-12-19T03:54:50.000Z",
+          "upload_rate_bps": 185889.57686699758,
+          "download_rate_bps": 45677.05026329536
+        },
+        {
+          "timestamp": "2026-12-19T03:54:55.000Z",
+          "upload_rate_bps": 222794.755072041,
+          "download_rate_bps": 30370.034855599817
+        },
+        {
+          "timestamp": "2026-12-19T03:55:00.000Z",
+          "upload_rate_bps": 239699.65170214273,
+          "download_rate_bps": 54862.696344981945
+        },
+        {
+          "timestamp": "2026-12-19T03:55:05.000Z",
+          "upload_rate_bps": 221182.46891417966,
+          "download_rate_bps": 55631.380268877554
+        },
+        {
+          "timestamp": "2026-12-19T03:55:10.000Z",
+          "upload_rate_bps": 197872.10126588814,
+          "download_rate_bps": 55021.60432976683
+        },
+        {
+          "timestamp": "2026-12-19T03:55:15.000Z",
+          "upload_rate_bps": 186622.6834048944,
+          "download_rate_bps": 49142.29299990299
+        },
+        {
+          "timestamp": "2026-12-19T03:55:20.000Z",
+          "upload_rate_bps": 232400.45868769253,
+          "download_rate_bps": 54864.495029884936
+        },
+        {
+          "timestamp": "2026-12-19T03:55:25.000Z",
+          "upload_rate_bps": 213438.79281261767,
+          "download_rate_bps": 59409.25924829355
+        },
+        {
+          "timestamp": "2026-12-19T03:55:30.000Z",
+          "upload_rate_bps": 177404.6501412992,
+          "download_rate_bps": 61693.96427728198
+        },
+        {
+          "timestamp": "2026-12-19T03:55:35.000Z",
+          "upload_rate_bps": 240539.9166470234,
+          "download_rate_bps": 58706.24692884596
+        },
+        {
+          "timestamp": "2026-12-19T03:55:40.000Z",
+          "upload_rate_bps": 199020.3636075771,
+          "download_rate_bps": 60435.17747343857
+        },
+        {
+          "timestamp": "2026-12-19T03:55:45.000Z",
+          "upload_rate_bps": 148138.39858267747,
+          "download_rate_bps": 49938.15486253911
+        },
+        {
+          "timestamp": "2026-12-19T03:55:50.000Z",
+          "upload_rate_bps": 241904.89363534458,
+          "download_rate_bps": 47186.107001666576
+        },
+        {
+          "timestamp": "2026-12-19T03:55:55.000Z",
+          "upload_rate_bps": 173925.5636237144,
+          "download_rate_bps": 47806.690391789525
+        },
+        {
+          "timestamp": "2026-12-19T03:56:00.000Z",
+          "upload_rate_bps": 250851.4989648824,
+          "download_rate_bps": 60762.296945435795
+        },
+        {
+          "timestamp": "2026-12-19T03:56:05.000Z",
+          "upload_rate_bps": 306668.7625270365,
+          "download_rate_bps": 59203.26054023641
+        },
+        {
+          "timestamp": "2026-12-19T03:56:10.000Z",
+          "upload_rate_bps": 304411.7073237091,
+          "download_rate_bps": 50749.04692076572
+        },
+        {
+          "timestamp": "2026-12-19T03:56:15.000Z",
+          "upload_rate_bps": 359141.91911183565,
+          "download_rate_bps": 70978.78040849078
+        },
+        {
+          "timestamp": "2026-12-19T03:56:20.000Z",
+          "upload_rate_bps": 295380.1176765663,
+          "download_rate_bps": 86145.24895249492
+        },
+        {
+          "timestamp": "2026-12-19T03:56:25.000Z",
+          "upload_rate_bps": 355879.8549519567,
+          "download_rate_bps": 88321.75392254123
+        },
+        {
+          "timestamp": "2026-12-19T03:56:30.000Z",
+          "upload_rate_bps": 366886.54097010865,
+          "download_rate_bps": 104448.5051671743
+        },
+        {
+          "timestamp": "2026-12-19T03:56:35.000Z",
+          "upload_rate_bps": 329037.5870498067,
+          "download_rate_bps": 107052.78599421312
+        },
+        {
+          "timestamp": "2026-12-19T03:56:40.000Z",
+          "upload_rate_bps": 373750,
+          "download_rate_bps": 95597.5202228707
+        },
+        {
+          "timestamp": "2026-12-19T03:56:45.000Z",
+          "upload_rate_bps": 370248.5696958531,
+          "download_rate_bps": 91314.24721237055
+        },
+        {
+          "timestamp": "2026-12-19T03:56:50.000Z",
+          "upload_rate_bps": 365133.81963973877,
+          "download_rate_bps": 88609.8917567411
+        },
+        {
+          "timestamp": "2026-12-19T03:56:55.000Z",
+          "upload_rate_bps": 338388.6835776339,
+          "download_rate_bps": 68447.03998166707
+        },
+        {
+          "timestamp": "2026-12-19T03:57:00.000Z",
+          "upload_rate_bps": 308033.4510288637,
+          "download_rate_bps": 59920.63158492245
+        },
+        {
+          "timestamp": "2026-12-19T03:57:05.000Z",
+          "upload_rate_bps": 332882.5026249717,
+          "download_rate_bps": 34624.93323676941
+        },
+        {
+          "timestamp": "2026-12-19T03:57:10.000Z",
+          "upload_rate_bps": 321610.65324716025,
+          "download_rate_bps": 39996.73844388946
+        },
+        {
+          "timestamp": "2026-12-19T03:57:15.000Z",
+          "upload_rate_bps": 243879.09265139519,
+          "download_rate_bps": 29906.13650071578
+        },
+        {
+          "timestamp": "2026-12-19T03:57:20.000Z",
+          "upload_rate_bps": 237186.68649325237,
+          "download_rate_bps": 27005.967213990618
+        },
+        {
+          "timestamp": "2026-12-19T03:57:25.000Z",
+          "upload_rate_bps": 234585.92585598814,
+          "download_rate_bps": 35677.59355712482
+        },
+        {
+          "timestamp": "2026-12-19T03:57:30.000Z",
+          "upload_rate_bps": 259691.08017945662,
+          "download_rate_bps": 24351.800133302164
+        },
+        {
+          "timestamp": "2026-12-19T03:57:35.000Z",
+          "upload_rate_bps": 300631.43845443963,
+          "download_rate_bps": 23880.322338606064
+        },
+        {
+          "timestamp": "2026-12-19T03:57:40.000Z",
+          "upload_rate_bps": 335078.832929618,
+          "download_rate_bps": 38155.1858874131
+        },
+        {
+          "timestamp": "2026-12-19T03:57:45.000Z",
+          "upload_rate_bps": 240748.64729420596,
+          "download_rate_bps": 31764.426766975237
+        },
+        {
+          "timestamp": "2026-12-19T03:57:50.000Z",
+          "upload_rate_bps": 278123.95465662435,
+          "download_rate_bps": 23991.26024391858
+        },
+        {
+          "timestamp": "2026-12-19T03:57:55.000Z",
+          "upload_rate_bps": 242855.51600203913,
+          "download_rate_bps": 35190.07444987674
+        },
+        {
+          "timestamp": "2026-12-19T03:58:00.000Z",
+          "upload_rate_bps": 209199.21124250646,
+          "download_rate_bps": 37022.0051943592
+        },
+        {
+          "timestamp": "2026-12-19T03:58:05.000Z",
+          "upload_rate_bps": 238582.59137592974,
+          "download_rate_bps": 37506.97416826599
+        },
+        {
+          "timestamp": "2026-12-19T03:58:10.000Z",
+          "upload_rate_bps": 235260.07530284414,
+          "download_rate_bps": 50274.45666893576
+        },
+        {
+          "timestamp": "2026-12-19T03:58:15.000Z",
+          "upload_rate_bps": 247663.76734425765,
+          "download_rate_bps": 38063.68072097166
+        },
+        {
+          "timestamp": "2026-12-19T03:58:20.000Z",
+          "upload_rate_bps": 146950.04649282986,
+          "download_rate_bps": 53286.111932507025
+        },
+        {
+          "timestamp": "2026-12-19T03:58:25.000Z",
+          "upload_rate_bps": 207972.22552495822,
+          "download_rate_bps": 37265.978110196906
+        },
+        {
+          "timestamp": "2026-12-19T03:58:30.000Z",
+          "upload_rate_bps": 219783.23553079407,
+          "download_rate_bps": 55967.79996529059
+        },
+        {
+          "timestamp": "2026-12-19T03:58:35.000Z",
+          "upload_rate_bps": 191139.47891786048,
+          "download_rate_bps": 54475.77467296708
+        },
+        {
+          "timestamp": "2026-12-19T03:58:40.000Z",
+          "upload_rate_bps": 208167.8201637184,
+          "download_rate_bps": 59160.518987421434
+        },
+        {
+          "timestamp": "2026-12-19T03:58:45.000Z",
+          "upload_rate_bps": 254520.6731674366,
+          "download_rate_bps": 63828.27697033623
+        },
+        {
+          "timestamp": "2026-12-19T03:58:50.000Z",
+          "upload_rate_bps": 333420.3454932691,
+          "download_rate_bps": 55025.2366253669
+        },
+        {
+          "timestamp": "2026-12-19T03:58:55.000Z",
+          "upload_rate_bps": 286161.5855952178,
+          "download_rate_bps": 46830.397406760174
+        },
+        {
+          "timestamp": "2026-12-19T03:59:00.000Z",
+          "upload_rate_bps": 292339.2104384468,
+          "download_rate_bps": 44076.39706886575
+        },
+        {
+          "timestamp": "2026-12-19T03:59:05.000Z",
+          "upload_rate_bps": 328612.24887327425,
+          "download_rate_bps": 61063.40452582683
+        },
+        {
+          "timestamp": "2026-12-19T03:59:10.000Z",
+          "upload_rate_bps": 345444.6523050076,
+          "download_rate_bps": 59008.69766652909
+        },
+        {
+          "timestamp": "2026-12-19T03:59:15.000Z",
+          "upload_rate_bps": 300426.8912913896,
+          "download_rate_bps": 40469.15896280411
+        },
+        {
+          "timestamp": "2026-12-19T03:59:20.000Z",
+          "upload_rate_bps": 336120.52935914835,
+          "download_rate_bps": 40412.42710042398
+        },
+        {
+          "timestamp": "2026-12-19T03:59:25.000Z",
+          "upload_rate_bps": 268394.85055633273,
+          "download_rate_bps": 55929.61176160007
+        },
+        {
+          "timestamp": "2026-12-19T03:59:30.000Z",
+          "upload_rate_bps": 237494.82222722552,
+          "download_rate_bps": 35159.24301702744
+        },
+        {
+          "timestamp": "2026-12-19T03:59:35.000Z",
+          "upload_rate_bps": 235739.72738462215,
+          "download_rate_bps": 34002.86702813337
+        },
+        {
+          "timestamp": "2026-12-19T03:59:40.000Z",
+          "upload_rate_bps": 203960.3467371752,
+          "download_rate_bps": 47080.03728793933
+        },
+        {
+          "timestamp": "2026-12-19T03:59:45.000Z",
+          "upload_rate_bps": 243786.96571696072,
+          "download_rate_bps": 38352.61846204795
+        },
+        {
+          "timestamp": "2026-12-19T03:59:50.000Z",
+          "upload_rate_bps": 199858.24548298935,
+          "download_rate_bps": 39196.07224642064
+        },
+        {
+          "timestamp": "2026-12-19T03:59:55.000Z",
+          "upload_rate_bps": 273867.3748217792,
+          "download_rate_bps": 33519.268656029875
+        },
+        {
+          "timestamp": "2026-12-19T04:00:00.000Z",
+          "upload_rate_bps": 330000,
+          "download_rate_bps": 47500
+        }
+      ]
+    }
+  },
+  "data": {
+    "time": "2026-12-19T04:00:00.000Z",
+    "daily": [
+      {
+        "date": "2026-09-21",
+        "uploaded": 14000000000,
+        "downloaded": 1000000000
+      },
+      {
+        "date": "2026-09-22",
+        "uploaded": 18080125164,
+        "downloaded": 1783326910
+      },
+      {
+        "date": "2026-09-23",
+        "uploaded": 21578135896,
+        "downloaded": 1973847631
+      },
+      {
+        "date": "2026-09-24",
+        "uploaded": 23994968457,
+        "downloaded": 1427379880
+      },
+      {
+        "date": "2026-09-25",
+        "uploaded": 24985811584,
+        "downloaded": 557479557
+      },
+      {
+        "date": "2026-09-26",
+        "uploaded": 24409300965,
+        "downloaded": 22469882
+      },
+      {
+        "date": "2026-09-27",
+        "uploaded": 22347687790,
+        "downloaded": 227235512
+      },
+      {
+        "date": "2026-09-28",
+        "uploaded": 19095103914,
+        "downloaded": 1016813900
+      },
+      {
+        "date": "2026-09-29",
+        "uploaded": 15115597849,
+        "downloaded": 1793667864
+      },
+      {
+        "date": "2026-09-30",
+        "uploaded": 10976928626,
+        "downloaded": 1969889811
+      },
+      {
+        "date": "2026-10-01",
+        "uploaded": 7269563200,
+        "downloaded": 1412118485
+      },
+      {
+        "date": "2026-10-02",
+        "uploaded": 4522434097,
+        "downloaded": 542464106
+      },
+      {
+        "date": "2026-10-03",
+        "uploaded": 3127476229,
+        "downloaded": 19063770
+      },
+      {
+        "date": "2026-10-04",
+        "uploaded": 3283709252,
+        "downloaded": 238016416
+      },
+      {
+        "date": "2026-10-05",
+        "uploaded": 4968843286,
+        "downloaded": 1033623047
+      },
+      {
+        "date": "2026-10-06",
+        "uploaded": 7942459031,
+        "downloaded": 1803784427
+      },
+      {
+        "date": "2026-10-07",
+        "uploaded": 11780308562,
+        "downloaded": 1965657777
+      },
+      {
+        "date": "2026-10-08",
+        "uploaded": 15934843087,
+        "downloaded": 1396740573
+      },
+      {
+        "date": "2026-10-09",
+        "uploaded": 19813332139,
+        "downloaded": 527578014
+      },
+      {
+        "date": "2026-10-10",
+        "uploaded": 22862428858,
+        "downloaded": 15934995
+      },
+      {
+        "date": "2026-10-11",
+        "uploaded": 24647116392,
+        "downloaded": 249012753
+      },
+      {
+        "date": "2026-10-12",
+        "uploaded": 24912772071,
+        "downloaded": 1050422688
+      },
+      {
+        "date": "2026-10-13",
+        "uploaded": 23621494604,
+        "downloaded": 1813673738
+      },
+      {
+        "date": "2026-10-14",
+        "uploaded": 20957511490,
+        "downloaded": 1961152725
+      },
+      {
+        "date": "2026-10-15",
+        "uploaded": 17300895140,
+        "downloaded": 1381250492
+      },
+      {
+        "date": "2026-10-16",
+        "uploaded": 13173337675,
+        "downloaded": 512825488
+      },
+      {
+        "date": "2026-10-17",
+        "uploaded": 9163720726,
+        "downloaded": 13084442
+      },
+      {
+        "date": "2026-10-18",
+        "uploaded": 5844099266,
+        "downloaded": 260221415
+      },
+      {
+        "date": "2026-10-19",
+        "uploaded": 3688086109,
+        "downloaded": 1067208073
+      },
+      {
+        "date": "2026-10-20",
+        "uploaded": 3003281222,
+        "downloaded": 1823333001
+      },
+      {
+        "date": "2026-10-21",
+        "uploaded": 3887386218,
+        "downloaded": 1956375928
+      },
+      {
+        "date": "2026-10-22",
+        "uploaded": 6214265193,
+        "downloaded": 1365652620
+      },
+      {
+        "date": "2026-10-23",
+        "uploaded": 9651940627,
+        "downloaded": 498210699
+      },
+      {
+        "date": "2026-10-24",
+        "uploaded": 13709956861,
+        "downloaded": 10512917
+      },
+      {
+        "date": "2026-10-25",
+        "uploaded": 17809353761,
+        "downloaded": 271639232
+      },
+      {
+        "date": "2026-10-26",
+        "uploaded": 21365267384,
+        "downloaded": 1083974456
+      },
+      {
+        "date": "2026-10-27",
+        "uploaded": 23870372941,
+        "downloaded": 1832759485
+      },
+      {
+        "date": "2026-10-28",
+        "uploaded": 24967265196,
+        "downloaded": 1951328739
+      },
+      {
+        "date": "2026-10-29",
+        "uploaded": 24499449733,
+        "downloaded": 1349951369
+      },
+      {
+        "date": "2026-10-30",
+        "uploaded": 22533670123,
+        "downloaded": 483737780
+      },
+      {
+        "date": "2026-10-31",
+        "uploaded": 19350385577,
+        "downloaded": 8221147
+      },
+      {
+        "date": "2026-11-01",
+        "uploaded": 15403757622,
+        "downloaded": 283262977
+      },
+      {
+        "date": "2026-11-02",
+        "uploaded": 11256854543,
+        "downloaded": 1100717097
+      },
+      {
+        "date": "2026-11-03",
+        "uploaded": 7501318026,
+        "downloaded": 1841950526
+      },
+      {
+        "date": "2026-11-04",
+        "uploaded": 4672953203,
+        "downloaded": 1946012583
+      },
+      {
+        "date": "2026-11-05",
+        "uploaded": 3175284944,
+        "downloaded": 1334151177
+      },
+      {
+        "date": "2026-11-06",
+        "uploaded": 3221986672,
+        "downloaded": 469410822
+      },
+      {
+        "date": "2026-11-07",
+        "uploaded": 4806395417,
+        "downloaded": 6209779
+      },
+      {
+        "date": "2026-11-08",
+        "uploaded": 7702462428,
+        "downloaded": 295089363
+      },
+      {
+        "date": "2026-11-09",
+        "uploaded": 11497003715,
+        "downloaded": 1117431263
+      },
+      {
+        "date": "2026-11-10",
+        "uploaded": 15648649306,
+        "downloaded": 1850903525
+      },
+      {
+        "date": "2026-11-11",
+        "uploaded": 19565080899,
+        "downloaded": 1940428963
+      },
+      {
+        "date": "2026-11-12",
+        "uploaded": 22687538344,
+        "downloaded": 1318256511
+      },
+      {
+        "date": "2026-11-13",
+        "uploaded": 24570538362,
+        "downloaded": 455233877
+      },
+      {
+        "date": "2026-11-14",
+        "uploaded": 24945431967,
+        "downloaded": 4479384
+      },
+      {
+        "date": "2026-11-15",
+        "uploaded": 23758732816,
+        "downloaded": 307115046
+      },
+      {
+        "date": "2026-11-16",
+        "uploaded": 21179748141,
+        "downloaded": 1134112228
+      },
+      {
+        "date": "2026-11-17",
+        "uploaded": 17576423566,
+        "downloaded": 1859615949
+      },
+      {
+        "date": "2026-11-18",
+        "uploaded": 13462848035,
+        "downloaded": 1934579458
+      },
+      {
+        "date": "2026-11-19",
+        "uploaded": 9425908365,
+        "downloaded": 1302271866
+      },
+      {
+        "date": "2026-11-20",
+        "uploaded": 6041557684,
+        "downloaded": 441210951
+      },
+      {
+        "date": "2026-11-21",
+        "uploaded": 3792643767,
+        "downloaded": 3030449
+      },
+      {
+        "date": "2026-11-22",
+        "uploaded": 3000020805,
+        "downloaded": 319336626
+      },
+      {
+        "date": "2026-11-23",
+        "uploaded": 3776772891,
+        "downloaded": 1150755275
+      },
+      {
+        "date": "2026-11-24",
+        "uploaded": 6012080240,
+        "downloaded": 1868085337
+      },
+      {
+        "date": "2026-11-25",
+        "uploaded": 9387029923,
+        "downloaded": 1928465723
+      },
+      {
+        "date": "2026-11-26",
+        "uploaded": 13420115409,
+        "downloaded": 1286201760
+      },
+      {
+        "date": "2026-11-27",
+        "uploaded": 17535933453,
+        "downloaded": 427346011
+      },
+      {
+        "date": "2026-11-28",
+        "uploaded": 21147277293,
+        "downloaded": 1863384
+      },
+      {
+        "date": "2026-11-29",
+        "uploaded": 23738913873,
+        "downloaded": 331750649
+      },
+      {
+        "date": "2026-11-30",
+        "uploaded": 24941092513,
+        "downloaded": 1167355700
+      },
+      {
+        "date": "2026-12-01",
+        "uploaded": 24582297509,
+        "downloaded": 1876309294
+      },
+      {
+        "date": "2026-12-02",
+        "uploaded": 22713718407,
+        "downloaded": 1922089485
+      },
+      {
+        "date": "2026-12-03",
+        "uploaded": 19601946748,
+        "downloaded": 1270050737
+      },
+      {
+        "date": "2026-12-04",
+        "uploaded": 15690941264,
+        "downloaded": 413642975
+      },
+      {
+        "date": "2026-12-05",
+        "uploaded": 11538687958,
+        "downloaded": 978520
+      },
+      {
+        "date": "2026-12-06",
+        "uploaded": 18000000000,
+        "downloaded": 344353604
+      },
+      {
+        "date": "2026-12-07",
+        "uploaded": 21000000000,
+        "downloaded": 1183908809
+      },
+      {
+        "date": "2026-12-08",
+        "uploaded": 27000000000,
+        "downloaded": 1884285494
+      },
+      {
+        "date": "2026-12-09",
+        "uploaded": 16000000000,
+        "downloaded": 1915452547
+      },
+      {
+        "date": "2026-12-10",
+        "uploaded": 22000000000,
+        "downloaded": 1253823363
+      },
+      {
+        "date": "2026-12-11",
+        "uploaded": 29000000000,
+        "downloaded": 400105718
+      },
+      {
+        "date": "2026-12-12",
+        "uploaded": 24000000000,
+        "downloaded": 376106
+      },
+      {
+        "date": "2026-12-13",
+        "uploaded": 19000000000,
+        "downloaded": 357141928
+      },
+      {
+        "date": "2026-12-14",
+        "uploaded": 24000000000,
+        "downloaded": 1200409922
+      },
+      {
+        "date": "2026-12-15",
+        "uploaded": 26000000000,
+        "downloaded": 1892011683
+      },
+      {
+        "date": "2026-12-16",
+        "uploaded": 18000000000,
+        "downloaded": 1908556785
+      },
+      {
+        "date": "2026-12-17",
+        "uploaded": 27000000000,
+        "downloaded": 1237524226
+      },
+      {
+        "date": "2026-12-18",
+        "uploaded": 23000000000,
+        "downloaded": 386738068
+      },
+      {
+        "date": "2026-12-19",
+        "uploaded": 2640000000,
+        "downloaded": 56314
+      }
+    ],
+    "torrents": [
+      {
+        "hash": "0",
+        "peers": 8,
+        "seeders": 2,
+        "uploaded": 986000000,
+        "downloaded": 66000000000,
+        "files": [
+          {
+            "path": "model-00001-of-00005.safetensors",
+            "size": 13199580000,
+            "completed": 5279832000
+          },
+          {
+            "path": "model-00002-of-00005.safetensors",
+            "size": 13199580000,
+            "completed": 13199580000
+          },
+          {
+            "path": "model-00003-of-00005.safetensors",
+            "size": 13199580000,
+            "completed": 13199580000
+          },
+          {
+            "path": "model-00004-of-00005.safetensors",
+            "size": 13199580000,
+            "completed": 13199580000
+          },
+          {
+            "path": "model-00005-of-00005.safetensors",
+            "size": 13199580000,
+            "completed": 13199580000
+          },
+          {
+            "path": "config.json",
+            "size": 2000000,
+            "completed": 2000000
+          },
+          {
+            "path": "README.md",
+            "size": 100000,
+            "completed": 100000
+          }
+        ]
+      },
+      {
+        "hash": "1",
+        "peers": 6,
+        "seeders": 2,
+        "uploaded": 713000000,
+        "downloaded": 685000000000,
+        "files": [
+          {
+            "path": "model-00001-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 7594541935
+          },
+          {
+            "path": "model-00002-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00003-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00004-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00005-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00006-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00007-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00008-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00009-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00010-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00011-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00012-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00013-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00014-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00015-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00016-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00017-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00018-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00019-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00020-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00021-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00022-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00023-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00024-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00025-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00026-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00027-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00028-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00029-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00030-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00031-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00032-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00033-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00034-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00035-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00036-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00037-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00038-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00039-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00040-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00041-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00042-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00043-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00044-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00045-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "model-00046-of-00046.safetensors",
+            "size": 14891258696,
+            "completed": 14891258696
+          },
+          {
+            "path": "config.json",
+            "size": 2000000,
+            "completed": 2000000
+          },
+          {
+            "path": "README.md",
+            "size": 100000,
+            "completed": 100000
+          }
+        ]
+      },
+      {
+        "hash": "2",
+        "peers": 4,
+        "seeders": 1,
+        "uploaded": 469000000,
+        "downloaded": 320000000000,
+        "files": [
+          {
+            "path": "train-00001-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 9018122636
+          },
+          {
+            "path": "train-00002-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00003-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00004-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00005-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00006-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00007-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00008-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00009-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00010-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00011-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00012-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00013-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00014-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00015-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00016-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00017-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00018-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00019-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00020-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00021-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "train-00022-of-00022.parquet",
+            "size": 14545359091,
+            "completed": 14545359091
+          },
+          {
+            "path": "config.json",
+            "size": 2000000,
+            "completed": 2000000
+          },
+          {
+            "path": "README.md",
+            "size": 100000,
+            "completed": 100000
+          }
+        ]
+      },
+      {
+        "hash": "3",
+        "peers": 3,
+        "seeders": 1,
+        "uploaded": 263000000,
+        "downloaded": 15000000000,
+        "files": [
+          {
+            "path": "model-00001-of-00001.gguf",
+            "size": 14997900000,
+            "completed": 14997900000
+          },
+          {
+            "path": "config.json",
+            "size": 2000000,
+            "completed": 2000000
+          },
+          {
+            "path": "README.md",
+            "size": 100000,
+            "completed": 100000
+          }
+        ]
+      },
+      {
+        "hash": "4",
+        "peers": 2,
+        "seeders": 0,
+        "uploaded": 149000000,
+        "downloaded": 141000000000,
+        "files": [
+          {
+            "path": "model-00001-of-00010.safetensors",
+            "size": 14099790000,
+            "completed": 14099790000
+          },
+          {
+            "path": "model-00002-of-00010.safetensors",
+            "size": 14099790000,
+            "completed": 14099790000
+          },
+          {
+            "path": "model-00003-of-00010.safetensors",
+            "size": 14099790000,
+            "completed": 14099790000
+          },
+          {
+            "path": "model-00004-of-00010.safetensors",
+            "size": 14099790000,
+            "completed": 14099790000
+          },
+          {
+            "path": "model-00005-of-00010.safetensors",
+            "size": 14099790000,
+            "completed": 14099790000
+          },
+          {
+            "path": "model-00006-of-00010.safetensors",
+            "size": 14099790000,
+            "completed": 14099790000
+          },
+          {
+            "path": "model-00007-of-00010.safetensors",
+            "size": 14099790000,
+            "completed": 14099790000
+          },
+          {
+            "path": "model-00008-of-00010.safetensors",
+            "size": 14099790000,
+            "completed": 14099790000
+          },
+          {
+            "path": "model-00009-of-00010.safetensors",
+            "size": 14099790000,
+            "completed": 14099790000
+          },
+          {
+            "path": "model-00010-of-00010.safetensors",
+            "size": 14099790000,
+            "completed": 14099790000
+          },
+          {
+            "path": "config.json",
+            "size": 2000000,
+            "completed": 2000000
+          },
+          {
+            "path": "README.md",
+            "size": 100000,
+            "completed": 100000
+          }
+        ]
+      },
+      {
+        "hash": "5",
+        "peers": 1,
+        "seeders": 0,
+        "uploaded": 60000000,
+        "downloaded": 55000000000,
+        "files": [
+          {
+            "path": "model-00001-of-00004.safetensors",
+            "size": 13749475000,
+            "completed": 13749475000
+          },
+          {
+            "path": "model-00002-of-00004.safetensors",
+            "size": 13749475000,
+            "completed": 13749475000
+          },
+          {
+            "path": "model-00003-of-00004.safetensors",
+            "size": 13749475000,
+            "completed": 13749475000
+          },
+          {
+            "path": "model-00004-of-00004.safetensors",
+            "size": 13749475000,
+            "completed": 13749475000
+          },
+          {
+            "path": "config.json",
+            "size": 2000000,
+            "completed": 2000000
+          },
+          {
+            "path": "README.md",
+            "size": 100000,
+            "completed": 100000
+          }
+        ]
+      },
+      {
+        "hash": "6",
+        "peers": 0,
+        "seeders": 0,
+        "uploaded": 0,
+        "downloaded": 780000000000,
+        "files": [
+          {
+            "path": "train-00001-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00002-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00003-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00004-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00005-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00006-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00007-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00008-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00009-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00010-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00011-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00012-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00013-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00014-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00015-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00016-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00017-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00018-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00019-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00020-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00021-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00022-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00023-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00024-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00025-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00026-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00027-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00028-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00029-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00030-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00031-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00032-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00033-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00034-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00035-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00036-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00037-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00038-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00039-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00040-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00041-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00042-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00043-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00044-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00045-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00046-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00047-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00048-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00049-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00050-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00051-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "train-00052-of-00052.jsonl",
+            "size": 14999959615,
+            "completed": 14999959615
+          },
+          {
+            "path": "config.json",
+            "size": 2000000,
+            "completed": 2000000
+          },
+          {
+            "path": "README.md",
+            "size": 100000,
+            "completed": 100000
+          }
+        ]
+      },
+      {
+        "hash": "7",
+        "peers": 0,
+        "seeders": 0,
+        "uploaded": 0,
+        "downloaded": 520000000000,
+        "files": [
+          {
+            "path": "train-00001-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00002-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00003-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00004-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00005-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00006-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00007-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00008-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00009-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00010-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00011-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00012-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00013-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00014-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00015-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00016-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00017-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00018-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00019-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00020-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00021-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00022-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00023-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00024-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00025-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00026-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00027-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00028-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00029-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00030-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00031-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00032-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00033-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00034-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "train-00035-of-00035.parquet",
+            "size": 14857082857,
+            "completed": 14857082857
+          },
+          {
+            "path": "config.json",
+            "size": 2000000,
+            "completed": 2000000
+          },
+          {
+            "path": "README.md",
+            "size": 100000,
+            "completed": 100000
+          }
+        ]
+      },
+      {
+        "hash": "8",
+        "peers": 0,
+        "seeders": 0,
+        "uploaded": 0,
+        "downloaded": 146000000000,
+        "files": [
+          {
+            "path": "model-00001-of-00010.safetensors",
+            "size": 14599790000,
+            "completed": 14599790000
+          },
+          {
+            "path": "model-00002-of-00010.safetensors",
+            "size": 14599790000,
+            "completed": 14599790000
+          },
+          {
+            "path": "model-00003-of-00010.safetensors",
+            "size": 14599790000,
+            "completed": 14599790000
+          },
+          {
+            "path": "model-00004-of-00010.safetensors",
+            "size": 14599790000,
+            "completed": 14599790000
+          },
+          {
+            "path": "model-00005-of-00010.safetensors",
+            "size": 14599790000,
+            "completed": 14599790000
+          },
+          {
+            "path": "model-00006-of-00010.safetensors",
+            "size": 14599790000,
+            "completed": 14599790000
+          },
+          {
+            "path": "model-00007-of-00010.safetensors",
+            "size": 14599790000,
+            "completed": 14599790000
+          },
+          {
+            "path": "model-00008-of-00010.safetensors",
+            "size": 14599790000,
+            "completed": 14599790000
+          },
+          {
+            "path": "model-00009-of-00010.safetensors",
+            "size": 14599790000,
+            "completed": 14599790000
+          },
+          {
+            "path": "model-00010-of-00010.safetensors",
+            "size": 14599790000,
+            "completed": 14599790000
+          },
+          {
+            "path": "config.json",
+            "size": 2000000,
+            "completed": 2000000
+          },
+          {
+            "path": "README.md",
+            "size": 100000,
+            "completed": 100000
+          }
+        ]
+      },
+      {
+        "hash": "9",
+        "peers": 0,
+        "seeders": 0,
+        "uploaded": 0,
+        "downloaded": 2000000000,
+        "files": [
+          {
+            "path": "model-00001-of-00001.safetensors",
+            "size": 1997900000,
+            "completed": 1997900000
+          },
+          {
+            "path": "config.json",
+            "size": 2000000,
+            "completed": 2000000
+          },
+          {
+            "path": "README.md",
+            "size": 100000,
+            "completed": 100000
+          }
+        ]
+      }
+    ],
+    "names": {
+      "0": "Qwen/Qwen3-32B",
+      "1": "deepseek-ai/DeepSeek-R1",
+      "2": "HuggingFaceFW/FineWeb",
+      "3": "mistralai/Mistral-7B-v0.3",
+      "4": "meta-llama/Llama-3.1-70B",
+      "5": "google/gemma-2-27b",
+      "6": "allenai/Dolma",
+      "7": "bigcode/The-Stack",
+      "8": "Qwen/Qwen2.5-72B",
+      "9": "BAAI/bge-m3"
+    },
+    "system": {
+      "cpu_usec": 20000000,
+      "rss": 326000000,
+      "heap": 210000000,
+      "rios": 2500,
+      "wios": 1000,
+      "goroutines": 225
+    }
+  }
+}

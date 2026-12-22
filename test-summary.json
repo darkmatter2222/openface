@@ -1,0 +1,211 @@
+{
+  "tested_tree": "070be179687d376194778205fc57fdc8a1383f66",
+  "published_commit": "dd2332d34a64cd0a78aedf920e2ed2a843efbf64",
+  "baseline_commit": "89aad4c3e823541e750a0a5831320ae7bcce290e",
+  "go_version": "1.27.4",
+  "browser": "Chrome Headless Shell 151.0.7922.34",
+  "runs": {
+    "go-test": {
+      "test_and_subtest_counts": {
+        "pass": 1176,
+        "skip": 1,
+        "fail": 7
+      },
+      "failures": [
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestFetchSnapshotWithCascadeTiers2Through5/Tier2_DNSTXT",
+          "Elapsed": 0
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestFetchSnapshotWithCascadeTiers2Through5",
+          "Elapsed": 0
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestCaptivePortal200FailoverWithinTier1AndTier2",
+          "Elapsed": 0
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestCascadeBoundsLastCandidateTimeoutAndRunsTier2DNSConcurrently/ConcurrentTier2DNSMergesInPreferenceOrder",
+          "Elapsed": 0
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestCascadeBoundsLastCandidateTimeoutAndRunsTier2DNSConcurrently",
+          "Elapsed": 0.12
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Elapsed": 0.689
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/snapshotcache",
+          "Test": "TestLoadFailoverTier2DNSTXT",
+          "Elapsed": 0
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/p2p",
+          "Test": "TestProbeTrackerBEP15UDPAndHTTPSAndSSRF",
+          "Elapsed": 2
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/p2p",
+          "Elapsed": 3.451
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/snapshotcache",
+          "Elapsed": 47.389
+        }
+      ],
+      "failure_messages": [
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestFetchSnapshotWithCascadeTiers2Through5/Tier2_DNSTXT",
+          "Output": "    failover_test.go:232: Tier 2 cascade failed: catalog snapshot HTTP 451 from https://codeberg.org/openface-ai/openface-catalog-mirror/raw/branch/main/catalog.jsonl\n"
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestCaptivePortal200FailoverWithinTier1AndTier2",
+          "Output": "    failover_test.go:680: expected Tier 2 captive-portal failover to succeed, got err=Get \"https://codeberg.org/openface-ai/openface-catalog-mirror/raw/branch/main/catalog.jsonl\": tier1 down\n"
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestCascadeBoundsLastCandidateTimeoutAndRunsTier2DNSConcurrently/ConcurrentTier2DNSMergesInPreferenceOrder",
+          "Output": "    failover_test.go:1067: concurrent Tier 2 failed: Get \"https://static-unused.example/catalog.jsonl.gz\": tier1 down\n"
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/snapshotcache",
+          "Test": "TestLoadFailoverTier2DNSTXT",
+          "Output": "    cache_test.go:778: Tier 2 DNS TXT failover Load failed: fetch catalog snapshot from https://blocked-primary.example: catalog snapshot HTTP 451 from https://codeberg.org/openface-ai/openface-catalog-mirror/raw/branch/main/catalog.jsonl\n"
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/p2p",
+          "Test": "TestProbeTrackerBEP15UDPAndHTTPSAndSSRF",
+          "Output": "    trackers_test.go:420: BEP-15 valid connect failed: {URL:udp://127.0.0.1:45767/announce Scheme:udp Reachable:false Latency:2.001477277s LatencyMs:2001 Status:timeout Error:timed out waiting for BEP-15 UDP response via SOCKS5 proxy}\n"
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/snapshotcache",
+          "Test": "TestLoadFailoverTier3StaticGzipTamperRejectionAndZipBombCap",
+          "Output": "signal: killed\n"
+        }
+      ]
+    },
+    "seeder-final": {
+      "test_and_subtest_counts": {
+        "pass": 105
+      },
+      "failures": [],
+      "failure_messages": []
+    },
+    "baseline-tests": {
+      "test_and_subtest_counts": {
+        "fail": 7,
+        "pass": 4
+      },
+      "failures": [
+        {
+          "Package": "github.com/openface-ai/openface/pkg/snapshotcache",
+          "Test": "TestLoadFailoverTier2DNSTXT",
+          "Elapsed": 0.01
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestFetchSnapshotWithCascadeTiers2Through5/Tier2_DNSTXT",
+          "Elapsed": 0
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestFetchSnapshotWithCascadeTiers2Through5",
+          "Elapsed": 0.01
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/snapshotcache",
+          "Elapsed": 0.026
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestCaptivePortal200FailoverWithinTier1AndTier2",
+          "Elapsed": 0
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestCascadeBoundsLastCandidateTimeoutAndRunsTier2DNSConcurrently/ConcurrentTier2DNSMergesInPreferenceOrder",
+          "Elapsed": 0
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestCascadeBoundsLastCandidateTimeoutAndRunsTier2DNSConcurrently",
+          "Elapsed": 0.12
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Elapsed": 0.157
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/p2p",
+          "Test": "TestProbeTrackerBEP15UDPAndHTTPSAndSSRF",
+          "Elapsed": 2.01
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/p2p",
+          "Elapsed": 2.068
+        }
+      ],
+      "failure_messages": [
+        {
+          "Package": "github.com/openface-ai/openface/pkg/snapshotcache",
+          "Test": "TestLoadFailoverTier2DNSTXT",
+          "Output": "    cache_test.go:778: Tier 2 DNS TXT failover Load failed: fetch catalog snapshot from https://blocked-primary.example: catalog snapshot HTTP 451 from https://codeberg.org/openface-ai/openface-catalog-mirror/raw/branch/main/catalog.jsonl\n"
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestFetchSnapshotWithCascadeTiers2Through5/Tier2_DNSTXT",
+          "Output": "    failover_test.go:232: Tier 2 cascade failed: catalog snapshot HTTP 451 from https://codeberg.org/openface-ai/openface-catalog-mirror/raw/branch/main/catalog.jsonl\n"
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestCaptivePortal200FailoverWithinTier1AndTier2",
+          "Output": "    failover_test.go:680: expected Tier 2 captive-portal failover to succeed, got err=Get \"https://codeberg.org/openface-ai/openface-catalog-mirror/raw/branch/main/catalog.jsonl\": tier1 down\n"
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/mirror",
+          "Test": "TestCascadeBoundsLastCandidateTimeoutAndRunsTier2DNSConcurrently/ConcurrentTier2DNSMergesInPreferenceOrder",
+          "Output": "    failover_test.go:1067: concurrent Tier 2 failed: Get \"https://static-unused.example/catalog.jsonl.gz\": tier1 down\n"
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/p2p",
+          "Test": "TestProbeTrackerBEP15UDPAndHTTPSAndSSRF",
+          "Output": "    trackers_test.go:420: BEP-15 valid connect failed: {URL:udp://127.0.0.1:42059/announce Scheme:udp Reachable:false Latency:2.006387573s LatencyMs:2006 Status:timeout Error:timed out waiting for BEP-15 UDP response via SOCKS5 proxy}\n"
+        }
+      ]
+    },
+    "snapshotcache-isolated": {
+      "test_and_subtest_counts": {
+        "pass": 17,
+        "fail": 1
+      },
+      "failures": [
+        {
+          "Package": "github.com/openface-ai/openface/pkg/snapshotcache",
+          "Test": "TestLoadFailoverTier2DNSTXT",
+          "Elapsed": 0
+        },
+        {
+          "Package": "github.com/openface-ai/openface/pkg/snapshotcache",
+          "Elapsed": 55.148
+        }
+      ],
+      "failure_messages": [
+        {
+          "Package": "github.com/openface-ai/openface/pkg/snapshotcache",
+          "Test": "TestLoadFailoverTier2DNSTXT",
+          "Output": "    cache_test.go:778: Tier 2 DNS TXT failover Load failed: fetch catalog snapshot from https://blocked-primary.example: catalog snapshot HTTP 451 from https://codeberg.org/openface-ai/openface-catalog-mirror/raw/branch/main/catalog.jsonl\n"
+        }
+      ]
+    }
+  },
+  "browser_checks": 100
+}

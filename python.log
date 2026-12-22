@@ -1,0 +1,42 @@
+test_40_hex_revision_passed_through_for_snapshot_download (test_hf_hook.TestHFHook.test_40_hex_revision_passed_through_for_snapshot_download) ... ok
+test_cache_dir_expands_tilde_only_without_expandvars_or_strip (test_hf_hook.TestHFHook.test_cache_dir_expands_tilde_only_without_expandvars_or_strip) ... ok
+test_cli_which_ignores_cwd_and_relative_path (test_hf_hook.TestHFHook.test_cli_which_ignores_cwd_and_relative_path) ... ok
+test_debug_logs_exact_bypass_reasons (test_hf_hook.TestHFHook.test_debug_logs_exact_bypass_reasons) ... ok
+test_default_mode_uses_catalog_only_exact_file_and_no_clobber_ref (test_hf_hook.TestHFHook.test_default_mode_uses_catalog_only_exact_file_and_no_clobber_ref) ... ok
+test_disable_and_hf_first_env_flags (test_hf_hook.TestHFHook.test_disable_and_hf_first_env_flags) ... ok
+test_gated_token_env_token_local_dir_and_custom_endpoint_bypass (test_hf_hook.TestHFHook.test_gated_token_env_token_local_dir_and_custom_endpoint_bypass) ... ok
+test_keyboard_interrupt_terminates_child_and_incremental_utf8_decoding (test_hf_hook.TestHFHook.test_keyboard_interrupt_terminates_child_and_incremental_utf8_decoding) ... ok
+test_leading_dash_rejected_and_flag_equals_value_form_emitted (test_hf_hook.TestHFHook.test_leading_dash_rejected_and_flag_equals_value_form_emitted) ... ok
+test_miss_falls_back_to_hf_and_only_exit_44_caches_repo_miss (test_hf_hook.TestHFHook.test_miss_falls_back_to_hf_and_only_exit_44_caches_repo_miss) ... ok
+test_openface_ai_status_dict (test_hf_hook.TestHFHook.test_openface_ai_status_dict) ... ok
+test_repo_id_validation_supports_1_and_2_segments_and_bypasses_malformed_ids (test_hf_hook.TestHFHook.test_repo_id_validation_supports_1_and_2_segments_and_bypasses_malformed_ids) ... [openface-hook] pull model:gpt2/config.json -> HIT
+[openface-hook] pull snapshot model:gpt2 -> HIT
+[openface-hook] pull snapshot dataset:squad -> HIT
+[openface-hook] pull snapshot model:Qwen/Qwen3-8B -> HIT
+ok
+test_snapshot_download_batches_into_single_openface_pull_with_include_patterns (test_hf_hook.TestHFHook.test_snapshot_download_batches_into_single_openface_pull_with_include_patterns) ... ok
+test_snapshot_download_bypasses_auth_stored_token_local_dir_env_flags_and_ignore_patterns (test_hf_hook.TestHFHook.test_snapshot_download_bypasses_auth_stored_token_local_dir_env_flags_and_ignore_patterns) ... ok
+test_snapshot_download_complex_allow_patterns_bypass_batched_interception (test_hf_hook.TestHFHook.test_snapshot_download_complex_allow_patterns_bypass_batched_interception) ... ok
+test_snapshot_download_existing_refs_main_pins_revision_and_never_returns_stale (test_hf_hook.TestHFHook.test_snapshot_download_existing_refs_main_pins_revision_and_never_returns_stale) ... ok
+test_snapshot_download_exit_44_falls_back_and_caches_repo_miss (test_hf_hook.TestHFHook.test_snapshot_download_exit_44_falls_back_and_caches_repo_miss) ... ok
+test_snapshot_download_written_rev_explicit_and_missing_rev_or_dir_falls_back (test_hf_hook.TestHFHook.test_snapshot_download_written_rev_explicit_and_missing_rev_or_dir_falls_back) ... ok
+test_stall_timeout_progress_reset_hard_ceiling_and_tty_streaming (test_hf_hook.TestHFHook.test_stall_timeout_progress_reset_hard_ceiling_and_tty_streaming) ... ok
+test_stored_login_token_counts_as_auth (test_hf_hook.TestHFHook.test_stored_login_token_counts_as_auth) ... ok
+test_subfolder_root_slash_omits_leading_slash_and_proxies_etag_debug_reasons (test_hf_hook.TestHFHook.test_subfolder_root_slash_omits_leading_slash_and_proxies_etag_debug_reasons) ... ok
+test_submodule_propagation_and_clean_uninstall (test_hf_hook.TestHFHook.test_submodule_propagation_and_clean_uninstall) ... ok
+test_vlm_file_and_include_pulls_pass_no_mmproj (test_hf_hook.TestHFHook.test_vlm_file_and_include_pulls_pass_no_mmproj) ... ok
+test_bdecode_torrent_rejects_duplicate_info_key_differential (test_hf_hook.TestPackingVerifierHardening.test_bdecode_torrent_rejects_duplicate_info_key_differential) ... ok
+test_strict_bdecode_rejects_non_canonical_and_duplicate_keys (test_hf_hook.TestPackingVerifierHardening.test_strict_bdecode_rejects_non_canonical_and_duplicate_keys) ... ok
+test_verify_torrent_rejects_spurious_trailing_pad (test_hf_hook.TestPackingVerifierHardening.test_verify_torrent_rejects_spurious_trailing_pad) ... ok
+test_build_wheel_expanded_pep427_tags_musllinux_and_create_system (test_hf_hook.TestWheelBuilder.test_build_wheel_expanded_pep427_tags_musllinux_and_create_system) ... ok
+test_pep440_normalization_and_link_rewriting (test_hf_hook.TestWheelBuilder.test_pep440_normalization_and_link_rewriting) ... ok
+test_cli_writes_notes_and_title_files (test_release_notes.TestExtractReleaseNotes.test_cli_writes_notes_and_title_files) ... ok
+test_current_cli_version_has_changelog_entry (test_release_notes.TestExtractReleaseNotes.test_current_cli_version_has_changelog_entry) ... ok
+test_exact_and_grouped_historical_tags_extract_cleanly (test_release_notes.TestExtractReleaseNotes.test_exact_and_grouped_historical_tags_extract_cleanly) ... ok
+test_missing_or_invalid_tag_fails_closed (test_release_notes.TestExtractReleaseNotes.test_missing_or_invalid_tag_fails_closed) ... ok
+test_rewrites_relative_doc_links_to_tag_blob_urls (test_release_notes.TestExtractReleaseNotes.test_rewrites_relative_doc_links_to_tag_blob_urls) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 3.317s
+
+OK
