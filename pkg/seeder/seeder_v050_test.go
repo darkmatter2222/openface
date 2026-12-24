@@ -1133,3 +1133,124 @@ func TestSeedCatalogWinnerPinningAndMinFreeDiskGuard(t *testing.T) {
 		t.Fatalf("expected winner mirrorB tried first then mirrorA fallback (A=%d B=%d)", aHits3, bHits3)
 	}
 }
+
+func TestLegacyStateBackfillsInfoHashV1AndTorrentNameClearingPhantomPendingDebt(t *testing.T) {
+	clearOpenFaceProxyEnv(t)
+
+	// Pack a real hybrid torrent and pre-populate its verified payload on disk under <dataDir>/swarm/<name>/
+	payload := bytes.Repeat([]byte("legacy-tier0-model-weights-"), 4096)
+	torrentName := "org--legacy-model@0123456789ab"
+	packRes, err := torrentpack.PackStream([]torrentpack.FileSpec{
+		{
+			RelPath: "model.safetensors",
+			Size:    int64(len(payload)),
+			Open: func() (io.ReadCloser, error) {
+				return io.NopCloser(bytes.NewReader(payload)), nil
+			},
+		},
+	}, torrentpack.PackOptions{
+		Name:     torrentName,
+		Trackers: []string{"https://tracker.aburaya.live:443/announce"},
+	})
+	if err != nil {
+		t.Fatalf("PackStream: %v", err)
+	}
+
+	dataDir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(dataDir, "torrents"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dataDir, "torrents", packRes.InfoHashV2+".torrent"), packRes.TorrentBytes, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	swarmModelDir := filepath.Join(dataDir, "swarm", torrentName)
+	if err := os.MkdirAll(swarmModelDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(swarmModelDir, "model.safetensors"), payload, 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	// Persist a legacy v0.1 seeder_state.json entry missing BOTH infohash_v1 and torrent_name.
+	legacyState := []adoptedRepo{
+		{
+			RepoID:      "org/legacy-model",
+			RepoType:    "model",
+			InfoHashV1:  "",
+			InfoHashV2:  packRes.InfoHashV2,
+			TorrentName: "",
+			MagnetURI:   "magnet:?xt=urn:btmh:1220" + packRes.InfoHashV2 + "&xt=urn:btih:" + packRes.InfoHashV1 + "&dn=" + torrentName,
+			SizeBytes:   int64(len(payload)),
+			Full:        true,
+			AdoptedAt:   time.Now().UTC().Add(-24 * time.Hour),
+		},
+	}
+	rawState, err := json.Marshal(legacyState)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dataDir, "seeder_state.json"), rawState, 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	d, err := NewDaemon(Config{
+		PeerID:            "legacy-backfill-node",
+		CatalogAPI:        "http://127.0.0.1:1",
+		DataDir:           dataDir,
+		StorageBudget:     50_000_000,
+		MinFreeDiskBytes:  10_000,
+		EnableEmbeddedP2P: true,
+		ListenPort:        0,
+		DisableUPnP:       true,
+		AllowUnverified:   true,
+	})
+	if err != nil {
+		t.Fatalf("NewDaemon: %v", err)
+	}
+	defer d.Close()
+
+	rec, ok := d.adopted[packRes.InfoHashV2]
+	if !ok {
+		t.Fatalf("legacy record missing from adopted map")
+	}
+	if !strings.EqualFold(rec.InfoHashV1, packRes.InfoHashV1) {
+		t.Fatalf("expected InfoHashV1 backfilled to %s, got %q", packRes.InfoHashV1, rec.InfoHashV1)
+	}
+	if rec.TorrentName != torrentName {
+		t.Fatalf("expected TorrentName backfilled to %q, got %q", torrentName, rec.TorrentName)
+	}
+
+	// Verify healed state was persisted back to seeder_state.json.
+	persistedRaw, err := os.ReadFile(filepath.Join(dataDir, "seeder_state.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var persisted []adoptedRepo
+	if err := json.Unmarshal(persistedRaw, &persisted); err != nil || len(persisted) != 1 {
+		t.Fatalf("unmarshal healed seeder_state.json: len=%d err=%v", len(persisted), err)
+	}
+	if !strings.EqualFold(persisted[0].InfoHashV1, packRes.InfoHashV1) || persisted[0].TorrentName != torrentName {
+		t.Fatalf("expected healed fields persisted on disk, got %+v", persisted[0])
+	}
+
+	// Wait briefly for anacrolix/torrent to finish hashing the pre-populated local file.
+	deadline := time.Now().Add(5 * time.Second)
+	for time.Now().Before(deadline) {
+		if d.isRecordVerifiedComplete(packRes.InfoHashV2, rec, d.snapshotProgress()) {
+			break
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+	if !d.isRecordVerifiedComplete(packRes.InfoHashV2, rec, d.snapshotProgress()) {
+		t.Fatalf("expected backfilled legacy record to match p2p progress and report verified complete; progress=%+v", d.snapshotProgress())
+	}
+	if pending := d.pendingUnallocatedDiskBytes(); pending != 0 {
+		t.Fatalf("expected 0 phantom pending bytes for verified legacy record, got %d", pending)
+	}
+
+	// Also verify extractMagnetMetadata rejects path-traversal dn values while matching valid btih.
+	badV1, badDN := extractMagnetMetadata("magnet:?xt=urn:btih:" + packRes.InfoHashV1 + "&dn=..%2Fevil")
+	if badV1 != strings.ToLower(packRes.InfoHashV1) || badDN != "" {
+		t.Fatalf("SECURITY: extractMagnetMetadata must reject path-traversal dn, got v1=%q dn=%q", badV1, badDN)
+	}
+}

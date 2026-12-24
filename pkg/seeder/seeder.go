@@ -1754,6 +1754,15 @@ func matchTorrentProgress(ih string, rec adoptedRepo, progress []p2p.TorrentProg
 	}
 	wantV1 := strings.ToLower(strings.TrimSpace(rec.InfoHashV1))
 	wantName := strings.TrimSpace(rec.TorrentName)
+	if (wantV1 == "" || wantName == "") && strings.TrimSpace(rec.MagnetURI) != "" {
+		magV1, magDN := extractMagnetMetadata(rec.MagnetURI)
+		if wantV1 == "" {
+			wantV1 = magV1
+		}
+		if wantName == "" {
+			wantName = magDN
+		}
+	}
 	for _, tp := range progress {
 		tih := strings.ToLower(strings.TrimSpace(tp.InfoHash))
 		matched := (wantV1 != "" && tih == wantV1) ||
@@ -1983,11 +1992,27 @@ func (d *Daemon) loadState() {
 			tPath := filepath.Join(d.cfg.DataDir, "torrents", ih+".torrent")
 			tBytes, _ := os.ReadFile(tPath)
 			if len(tBytes) > 0 {
-				if v1, v2, err := torrentpack.VerifyTorrentInfoHashes(tBytes); err != nil || !strings.EqualFold(v2, ih) ||
+				v1, v2, err := torrentpack.VerifyTorrentInfoHashes(tBytes)
+				if err != nil || !strings.EqualFold(v2, ih) ||
 					(it.InfoHashV1 != "" && !strings.EqualFold(v1, it.InfoHashV1)) {
 					log.Printf("[openface-seeder] discarding corrupted cached torrent %s on startup; will refetch", tPath)
 					_ = os.Remove(tPath)
 					tBytes = nil
+				} else {
+					// Self-heal legacy v0.1/v0.2 seeder_state.json entries missing infohash_v1 or torrent_name
+					// so matchTorrentProgress, verified heartbeats, and pendingUnallocatedDiskBytes match live swarms.
+					if it.InfoHashV1 == "" && isHex40(strings.ToLower(strings.TrimSpace(v1))) {
+						it.InfoHashV1 = strings.ToLower(strings.TrimSpace(v1))
+						dropped = true
+					}
+					if it.TorrentName == "" {
+						if mi, mErr := metainfo.Load(bytes.NewReader(tBytes)); mErr == nil {
+							if info, iErr := mi.UnmarshalInfo(); iErr == nil && isSafeTorrentName(info.Name) {
+								it.TorrentName = strings.TrimSpace(info.Name)
+								dropped = true
+							}
+						}
+					}
 				}
 			}
 			if len(tBytes) == 0 && strings.TrimSpace(it.MagnetURI) == "" {
@@ -2002,16 +2027,40 @@ func (d *Daemon) loadState() {
 					allowed[p] = true
 				}
 			}
-			if _, err := d.p2pEngine.SeedArchiveSlice(tBytes, it.MagnetURI, allowed); err != nil {
+			tor, err := d.p2pEngine.SeedArchiveSlice(tBytes, it.MagnetURI, allowed)
+			if err != nil {
 				log.Printf("[openface-seeder] dropping unrestorable p2p record %s: %v", it.RepoID, err)
 				dropped = true
 				continue
+			}
+			if tor != nil {
+				if it.InfoHashV1 == "" {
+					if h := strings.ToLower(strings.TrimSpace(tor.InfoHash().HexString())); isHex40(h) {
+						it.InfoHashV1 = h
+						dropped = true
+					}
+				}
+				if it.TorrentName == "" && isSafeTorrentName(tor.Name()) {
+					it.TorrentName = strings.TrimSpace(tor.Name())
+					dropped = true
+				}
+			}
+		}
+		if (it.InfoHashV1 == "" || it.TorrentName == "") && strings.TrimSpace(it.MagnetURI) != "" {
+			magV1, magDN := extractMagnetMetadata(it.MagnetURI)
+			if it.InfoHashV1 == "" && magV1 != "" {
+				it.InfoHashV1 = magV1
+				dropped = true
+			}
+			if it.TorrentName == "" && magDN != "" {
+				it.TorrentName = magDN
+				dropped = true
 			}
 		}
 		d.adopted[ih] = it
 		d.usedBytes += it.SizeBytes
 	}
-	if dropped {
+	if dropped && !d.cfg.DryRun {
 		d.saveState()
 	}
 }
@@ -2179,6 +2228,60 @@ func isHex64(s string) bool {
 		}
 	}
 	return true
+}
+
+func isHex40(s string) bool {
+	if len(s) != 40 {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if !((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')) {
+			return false
+		}
+	}
+	return true
+}
+
+func isSafeTorrentName(name string) bool {
+	s := strings.TrimSpace(name)
+	if s == "" || s == "." || s == ".." || strings.Contains(s, "..") || strings.ContainsAny(s, "/\\") {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		if s[i] < 0x20 || s[i] == 0x7f {
+			return false
+		}
+	}
+	return true
+}
+
+func extractMagnetMetadata(magnetURI string) (btihV1 string, displayName string) {
+	raw := strings.TrimSpace(magnetURI)
+	if !strings.HasPrefix(strings.ToLower(raw), "magnet:?") {
+		return "", ""
+	}
+	q, err := url.ParseQuery(raw[len("magnet:?"):])
+	if err != nil {
+		return "", ""
+	}
+	for _, xt := range q["xt"] {
+		low := strings.ToLower(strings.TrimSpace(xt))
+		if strings.HasPrefix(low, "urn:btih:") {
+			cand := strings.TrimSpace(strings.TrimPrefix(low, "urn:btih:"))
+			if isHex40(cand) {
+				btihV1 = cand
+				break
+			}
+		}
+	}
+	for _, dn := range q["dn"] {
+		if isSafeTorrentName(dn) {
+			displayName = strings.TrimSpace(dn)
+			break
+		}
+	}
+	return btihV1, displayName
 }
 
 func safeArtifactName(repoID, subset string) string {

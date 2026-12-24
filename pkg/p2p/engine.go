@@ -1061,6 +1061,9 @@ func (rt safeWebSeedRoundTripper) redirectedToOriginByMirror(req *http.Request) 
 }
 
 func (rt safeWebSeedRoundTripper) isMirrorURL(u *url.URL) bool {
+	if u == nil {
+		return false
+	}
 	for _, raw := range rt.hfMirrors {
 		m, err := url.Parse(raw)
 		if err == nil && strings.EqualFold(m.Scheme, u.Scheme) && strings.EqualFold(m.Host, u.Host) {

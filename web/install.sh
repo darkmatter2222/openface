@@ -4,7 +4,7 @@
 # Optional env vars:
 #   OPENFACE_INSTALL_ALL=1          Install openface, openface-seeder, and openface-api
 #   OPENFACE_BINS="openface ..."    Explicit space-separated binary list to install
-#   OPENFACE_VERSION=v0.5.0         Pin a specific release tag (default: latest)
+#   OPENFACE_VERSION=v0.5.1         Pin a specific release tag (default: latest)
 #   OPENFACE_RELEASE_URL=https://... Explicit release mirror URL (tried first; air-gapped/custom mirror)
 #   OPENFACE_GITHUB_REPO=org/repo   Override GitHub repo slug (default: openface-ai/openface)
 #   OPENFACE_CODEBERG_REPO=org/repo Override Codeberg repo slug (default: OPENFACE_GITHUB_REPO)
@@ -270,7 +270,7 @@ if [ -z "$VERSION" ]; then
 fi
 
 if [ -z "$VERSION" ]; then
-  echo "error: could not resolve latest release tag from GitHub, Codeberg, or OpenFace mirror; re-run with OPENFACE_VERSION=v0.5.0" >&2
+  echo "error: could not resolve latest release tag from GitHub, Codeberg, or OpenFace mirror; re-run with OPENFACE_VERSION=v0.5.1" >&2
   exit 1
 fi
 

@@ -1,7 +1,7 @@
 # OpenFace one-line Windows PowerShell installer (Multi-Forge Failover + Mandatory Ed25519 & SHA-256 Verified):
 #   irm https://openface.co/install.ps1 | iex
 # Optional environment variables:
-#   $env:OPENFACE_VERSION       = "v0.5.0"                   # Pin a specific release tag (default: latest)
+#   $env:OPENFACE_VERSION       = "v0.5.1"                   # Pin a specific release tag (default: latest)
 #   $env:OPENFACE_RELEASE_URL   = "https://mirror.example/releases" # Explicit mirror override (tried first)
 #   $env:OPENFACE_GITHUB_REPO   = "openface-ai/openface"     # Override GitHub repo slug
 #   $env:OPENFACE_CODEBERG_REPO = "openface-ai/openface"     # Override Codeberg repo slug
@@ -474,7 +474,7 @@ if (-not $Version) {
 }
 
 if (-not $Version) {
-    throw "Could not resolve latest release tag from GitHub, Codeberg, or OpenFace mirror (set `$env:OPENFACE_VERSION = 'v0.5.0')"
+    throw "Could not resolve latest release tag from GitHub, Codeberg, or OpenFace mirror (set `$env:OPENFACE_VERSION = 'v0.5.1')"
 }
 if (-not $Version.StartsWith('v')) {
     $Version = "v$Version"

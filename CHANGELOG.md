@@ -4,6 +4,25 @@ All notable releases and features shipped in **OpenFace** (`https://openface.co`
 
 ---
 
+## [v0.5.1] — Restricted-Network Proxy/Mirror Fixes, Read-Only Local Seeder Dashboard & Catalog Snapshot Efficiency
+
+- **Read-Only Local Seeder Dashboard & File Inventory Analytics (PR #37 by `@darkmatter2222`, Issue #5 — `pkg/seeder`, `pkg/p2p`):**
+  - Added read-only `/dashboard` and `/api/dashboard` endpoints to `openface-seeder`'s loopback metrics server (`--metrics-addr`), featuring per-file inventory, pivot heatmaps, and CSV export with strict CSP, loopback Host/Origin/Sec-Fetch-Site validation, and CSV formula escaping while preserving 5-second auto-refresh on `/`.
+- **Effective `--hf-mirrors` Replacement & Redirect Loop Prevention (Issues #49 & #51, PR #52 by `@AbdAlrahmanAlQaroot` — `pkg/p2p`, `pkg/fastfetch`, `pkg/hfproxy`, `cmd/openface`):**
+  - Replaced `huggingface.co`/`hf.co` WebSeeds with configured `--hf-mirrors` up front before registering torrents/magnets (leaving canonical `InfoBytes`/`InfoHash` and `openface.co/ws/` BEP-47 `.pad/` synthesis intact) and intercepted `openface.co/ws/` → `302` → `huggingface.co` redirects inside `safeWebSeedRoundTripper` with `Authorization` stripping and multi-mirror failover.
+  - Prioritized `--hf-mirrors` ahead of `huggingface.co`/`openface.co/ws/` in `fastfetch.Download()`, `openface pull`, and `openface serve`, probing configured mirror URLs first so a blackholed `huggingface.co` never stalls `probeMirrors` for 10s per file.
+  - Followed mirror-originated redirects back to `huggingface.co` without re-rewriting them (preventing redirect loops when mirrors such as `hf-mirror.com` redirect overseas exits back to `huggingface.co`).
+- **Separated Tracker Proxy & Direct Peer Connections (Issue #50 — `pkg/fastfetch`, `pkg/p2p`, `pkg/seeder`, `cmd/openface`, `cmd/openface-seeder`):**
+  - Added dedicated `--tracker-proxy` / `OPENFACE_TRACKER_PROXY` to route BitTorrent tracker announces (HTTPS + BEP-15 UDP via RFC 1928 SOCKS5 UDP ASSOCIATE) through a proxy while keeping outgoing TCP/uTP peer connections and Mainline DHT direct.
+  - Added `--proxy-peer-connections` / `OPENFACE_PROXY_PEER_CONNECTIONS` (default `true` to preserve fail-closed peer+tracker proxying for Tor/privacy setups; set `false` to proxy trackers only alongside `--p2p-proxy`/`--proxy`), wired across CLI commands, `openface doctor`, `openface status`, shell completions, Docker Compose, and `docs/restricted-networks.md`.
+- **Pure-HTTPS Tracker Fallbacks & Read-Only BEP-3 Probing (Issue #48 — `pkg/torrentpack`, `pkg/p2p`):**
+  - Replaced downgrading HTTPS tracker defaults with pure-HTTPS trackers (`https://tracker.aburaya.live:443/announce` and `https://tracker.pmman.tech:443/announce`) and upgraded `probeHTTPSTracker` to validate BEP-3 bencode responses on trackers returning `404` to bare `HEAD`/`GET` while keeping `SafeCheckRedirect` strict against HTTPS→HTTP downgrades.
+- **Stable Catalog Snapshot Seeding & Legacy State Self-Heal (Issue #47 — `pkg/syndicate`, `cmd/openface-api`, `pkg/p2p`, `pkg/seeder`):**
+  - Stripped volatile seeder/telemetry fields from `catalog.jsonl.gz` snapshots, added 6-hour server snapshot coalescing (`--catalog-snapshot-interval` / `OPENFACE_CATALOG_SNAPSHOT_INTERVAL`) with SHA-256 canonical reuse and `/api/v1/snapshot/catalog.jsonl.gz` alias, increased seeder refresh cadence to `6h + 0..60m` jitter, and separated internal metadata transfer accounting via `p2p.Engine.SeedMetadataArchive` so catalog refreshes never pollute model `LifetimeDownloaded` stats.
+  - Self-healed legacy `seeder_state.json` records missing `infohash_v1` or `torrent_name` on startup (backfilling from verified cached `.torrent` blobs, active `p2p.Engine` torrents, and `magnet_uri`), eliminating phantom pending disk debt on upgraded nodes.
+
+---
+
 ## [v0.5.0] — Unstoppable OpenFace & Restricted-Network Resilience (7-Tier Zero-DNS Failover, `openface build-static`, Offline `openface ui`, Multi-Forge Updates, `openface trust`, Custom Mirrors/Trackers/Proxies & Enhanced Seeder Dashboard)
 
 - **Restricted-Network Support (Issue #34 — `pkg/fastfetch`, `pkg/p2p`, `pkg/hfproxy`, `pkg/seeder`, `cmd/openface`):**
