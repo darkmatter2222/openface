@@ -369,7 +369,12 @@ func NewDaemon(cfg Config) (*Daemon, error) {
 	d.scheduleApplied = true
 
 	if cfg.EnableEmbeddedP2P && !cfg.DryRun {
+		var deliveryPath string
+		if strings.TrimSpace(cfg.MetricsAddr) != "" {
+			deliveryPath = filepath.Join(cfg.DataDir, "seeder_delivery.json")
+		}
 		eng, err := p2p.NewEngine(p2p.Config{
+			DeliveryPath:           deliveryPath,
 			DataDir:                filepath.Join(cfg.DataDir, "swarm"),
 			ListenPort:             cfg.ListenPort,
 			Seed:                   true,

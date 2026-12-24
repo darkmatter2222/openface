@@ -39,9 +39,10 @@ import (
 
 // Config configures the embedded OpenFace BitTorrent P2P swarm client.
 type Config struct {
+	DeliveryPath           string // Optional local seeder transfer history.
 	DataDir                string
-	ListenPort             int           // 0 = ephemeral port
-	Seed                   bool          // Continue seeding pieces back to the swarm
+	ListenPort             int  // 0 = ephemeral port
+	Seed                   bool // Continue seeding pieces back to the swarm
 	DisableDHT             bool
 	DisableWebSeeds        bool          // Disable BEP-19 HTTP WebSeeds (e.g. untrusted raw magnet pulls)
 	DisableUPnP            bool          // Disable automatic UPnP port forwarding
@@ -111,6 +112,7 @@ type TorrentProgress struct {
 
 // Engine manages native BitTorrent/DHT/WebSeed swarms inside OpenFace binaries.
 type Engine struct {
+	delivery    *deliveryLog
 	client      *torrent.Client
 	dataDir     string
 	upnpEnabled bool
@@ -447,6 +449,11 @@ func NewEngine(cfg Config) (*Engine, error) {
 		tc.DisableTCP = true
 	}
 
+	var delivery *deliveryLog
+	if cfg.DeliveryPath != "" {
+		delivery = openDelivery(cfg.DeliveryPath)
+		delivery.attach(tc)
+	}
 	cl, err := torrent.NewClient(tc)
 	if err != nil {
 		if defaultStorage != nil {
@@ -456,24 +463,25 @@ func NewEngine(cfg Config) (*Engine, error) {
 	}
 
 	eng := &Engine{
-		client:          cl,
-		dataDir:         cfg.DataDir,
-		upnpEnabled:     !cfg.DisableUPnP,
-		uploadLimiter:   upLimiter,
-		downloadLimiter: downLimiter,
-		maxUpBps:        initUp,
-		maxDownBps:      initDown,
-		webSeedTracker:  wsTracker,
-		incomingPeers:   incomingPeers,
-		fsProbe:         fsProbe,
-		noSeekData:      !fsProbe.SupportsSeekData,
-		defaultStorage:  defaultStorage,
-		ownedStorages:   make(map[string]storage.ClientImplCloser),
-		replaceTrackers: replaceTrackers,
-		extraTrackers:   extraTrackers,
-		hfMirrors:       hfMirrors,
-		disableWebSeeds: cfg.DisableWebSeeds,
-		webTransport:    webRT,
+		delivery:            delivery,
+		client:              cl,
+		dataDir:             cfg.DataDir,
+		upnpEnabled:         !cfg.DisableUPnP,
+		uploadLimiter:       upLimiter,
+		downloadLimiter:     downLimiter,
+		maxUpBps:            initUp,
+		maxDownBps:          initDown,
+		webSeedTracker:      wsTracker,
+		incomingPeers:       incomingPeers,
+		fsProbe:             fsProbe,
+		noSeekData:          !fsProbe.SupportsSeekData,
+		defaultStorage:      defaultStorage,
+		ownedStorages:       make(map[string]storage.ClientImplCloser),
+		replaceTrackers:     replaceTrackers,
+		extraTrackers:       extraTrackers,
+		hfMirrors:           hfMirrors,
+		disableWebSeeds:     cfg.DisableWebSeeds,
+		webTransport:        webRT,
 		directP2PDial:       tc.DialForPeerConns,
 		socks5P2PActive:     socks5P2P,
 		p2pProxyURL:         p2pProxyRaw,
@@ -483,6 +491,9 @@ func NewEngine(cfg Config) (*Engine, error) {
 		udpProxyUnsupported: udpProxyUnsupported,
 		trackerListenPacket: tc.TrackerListenPacket,
 		trackerProbes:       make(map[string]cachedTrackerProbe),
+	}
+	if delivery != nil {
+		go delivery.run()
 	}
 	if socks5P2P && p2pSOCKSDial != nil {
 		cl.AddDialer(&socks5PeerDialer{
@@ -626,6 +637,9 @@ func (e *Engine) Close() {
 	}
 	if e.client != nil {
 		e.client.Close()
+	}
+	if l := e.delivery; l != nil {
+		l.once.Do(func() { close(l.stop); <-l.done })
 	}
 	e.storageMu.Lock()
 	defStorage := e.defaultStorage

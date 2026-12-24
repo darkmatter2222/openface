@@ -40,15 +40,15 @@ const ratio = (a, b) => (b > 0 ? number(a / b) + "×" : "—");
 const rate = (v) =>
   number((v * (prefs.units === "Mbps" ? 8 : 1)) / 1e6) + " " + prefs.units;
 const pair = (k, v) =>
-  `<div class="row rule wide"><small>${esc(k)}</small><b>${esc(v)}</b></div>`;
+  `<div class="row rule wide"><small>${esc(k)}${hint(k)}</small><b>${esc(v)}</b></div>`;
 const panel = (name, html) =>
-  `<section class="panel space"><h2>${esc(name)}</h2>${html}</section>`;
+  `<section class="panel space"><h2>${esc(name)}${hint(name)}</h2>${html}</section>`;
 const cards = (items) =>
   '<div class="cards">' +
   items
     .map(
       ([k, v, d], i) =>
-        `<div class="panel"><span style="color:${colors[i]}">${esc(k)}</span><div class="big">${esc(v)}</div><small>${esc(d)}</small></div>`,
+        `<div class="panel"><span style="color:${colors[i]}">${esc(k)}${hint(k)}</span><div class="big">${esc(v)}</div><small>${esc(d)}</small></div>`,
     )
     .join("") +
   "</div>";
@@ -62,7 +62,8 @@ const defaultPrefs = () => ({
   order: [
     "Bandwidth",
     "Storage",
-    "Archive activity",
+    "Active transfers",
+    "Adopted archives",
     "Milestones",
     "Daily uploads",
   ],
@@ -71,9 +72,22 @@ const defaultPrefs = () => ({
 let prefs = defaultPrefs();
 try {
   let p = JSON.parse(localStorage.openfaceDashboard);
+  if (Array.isArray(p?.order) && Array.isArray(p.hidden)) {
+    p.order = p.order.map((k) =>
+      k === "Archive activity" ? "Adopted archives" : k,
+    );
+    p.hidden = p.hidden.map((k) =>
+      k === "Archive activity" ? "Adopted archives" : k,
+    );
+    if (!p.order.includes("Active transfers"))
+      p.order.splice(2, 0, "Active transfers");
+  }
   if (
-    [...p.order].sort().join() === prefs.order.slice().sort().join() &&
-    Array.isArray(p.hidden)
+    Array.isArray(p.order) &&
+    p.order.length === prefs.order.length &&
+    prefs.order.every((k) => p.order.includes(k)) &&
+    Array.isArray(p.hidden) &&
+    p.hidden.every((k) => prefs.order.includes(k))
   )
     prefs = p;
 } catch {}
@@ -102,6 +116,9 @@ let files = [],
   exportsByName = {},
   offset = 0;
 const f = {
+  flow: "All",
+  drive: "All",
+  network: "All",
   query: "",
   format: "All",
   repo: "All",
@@ -120,6 +137,7 @@ function select(key, label, items) {
 }
 function controls() {
   let html = "";
+  if (page === "Network") html = select("network", "Direction", flowOptions);
   if (page === "History")
     html =
       select("metric", "Measure", [
@@ -134,6 +152,8 @@ function controls() {
         "CPU %",
         "Read IOPS",
         "Write IOPS",
+        "Read speed",
+        "Write speed",
       ]) +
       select("chart", "Chart", [
         "Area",
@@ -150,16 +170,33 @@ function controls() {
     if (page === "Files") {
       let unique = (k) => ["All", ...new Set(files.map((x) => x[k]).sort())];
       html +=
+        select("flow", "Direction", flowOptions) +
+        select("drive", "Drive", unique("Drive")) +
         select("format", "Extension", unique("Extension")) +
         select("repo", "Repository", unique("Repository")) +
         select("status", "State", ["All", "Complete", "Partial", "Pending"]) +
         button("pivot", f.pivot ? "Hide heatmap" : "Show pivot heatmap");
       if (f.pivot) {
-        let dims = ["Extension", "Repository", "State", "Tier", "Catalog"];
+        let dims = [
+          "Extension",
+          "Drive",
+          "Repository",
+          "State",
+          "Tier",
+          "Catalog",
+          "Direction",
+        ];
         html +=
           select("row", "Rows", dims) +
           select("column", "Columns", dims) +
-          select("value", "Value", ["Size", "Files", "Completed"]) +
+          select("value", "Value", [
+            "Size",
+            "Files",
+            "Completed",
+            "Sent ≈",
+            "Received",
+            "Sessions",
+          ]) +
           button("swap", "Swap axes") +
           button("export", "Pivot CSV ↓", "pivot");
       }
@@ -194,7 +231,7 @@ function navigate() {
   render();
   window.scrollTo(0, 0);
 }
-function chart(lines, labels, type = "Area") {
+function chart(lines, labels, type = "Area", colorStart = 0) {
   if (!labels.length) return "<p>Waiting for samples…</p>";
   let max = Math.max(1, ...lines.flatMap((l) => l.values)),
     n = labels.length;
@@ -203,11 +240,11 @@ function chart(lines, labels, type = "Area") {
     lines
       .map(
         (l, i) =>
-          `<span style="color:${colors[i]}">● ${esc(l.name)} &nbsp; ${esc(l.fmt(l.values.at(-1)))}</span>`,
+          `<span style="color:${colors[i + colorStart]}">● ${esc(l.name)}${hint(l.name)} &nbsp; ${esc(l.fmt(l.values.at(-1)))}</span>`,
       )
       .join("") +
     "</div>";
-  let axis = `<div class="row muted"><span>${esc(labels[0])}</span><span>Peak ${esc(lines[0].fmt(Math.max(...lines.flatMap((l) => l.values))))}</span><span>${esc(labels.at(-1))}</span></div>`;
+  let axis = `<div class="row muted"><span>${esc(labels[0])}</span><span>Peak${hint("Peak")} ${esc(lines[0].fmt(Math.max(...lines.flatMap((l) => l.values))))}</span><span>${esc(labels.at(-1))}</span></div>`;
   let tooltip = (i) =>
     esc(
       labels[i] +
@@ -235,7 +272,7 @@ function chart(lines, labels, type = "Area") {
     )
     .join("");
   lines.forEach(({ values }, j) => {
-    const c = colors[j],
+    const c = colors[j + colorStart],
       path = values
         .map((v, i) => (i ? "L" : "M") + x(i) + " " + y(v))
         .join(" ");
@@ -247,7 +284,7 @@ function chart(lines, labels, type = "Area") {
         )
         .join("");
     else
-      svg += `<defs><linearGradient id="gradient${j}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity=".01"/></linearGradient></defs>${type === "Area" ? `<path d="${path}L1000 202H0Z" fill="url(#gradient${j})"/>` : ""}<path d="${path}" stroke="${c}" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><circle cx="${x(n - 1)}" cy="${y(values.at(-1))}" r="4" fill="${c}"/>`;
+      svg += `<defs><linearGradient id="gradient${j + colorStart}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity=".01"/></linearGradient></defs>${type === "Area" ? `<path d="${path}L1000 202H0Z" fill="url(#gradient${j + colorStart})"/>` : ""}<path d="${path}" stroke="${c}" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><circle cx="${x(n - 1)}" cy="${y(values.at(-1))}" r="4" fill="${c}"/>`;
   });
   return (
     legend +
@@ -258,17 +295,15 @@ function chart(lines, labels, type = "Area") {
 function table(key, headers, rows, formats = {}, limit = 0) {
   let [col, dir] = sorts[key] || [0, 1];
   if (col >= headers.length) col = 0;
-  let data = rows
-    .slice()
-    .sort(
-      (a, b) =>
-        dir *
-        (typeof a[col] === "number" && typeof b[col] === "number"
-          ? a[col] - b[col]
-          : String(a[col]).localeCompare(String(b[col]), undefined, {
-              numeric: true,
-            })),
-    );
+  let data = rows.slice().sort(
+    (a, b) =>
+      dir *
+      (typeof a[col] === "number" && typeof b[col] === "number"
+        ? a[col] - b[col]
+        : String(a[col]).localeCompare(String(b[col]), undefined, {
+            numeric: true,
+          })),
+  );
   exportsByName[key] = [headers, ...data];
   let numeric = headers.map((_, i) => typeof data[0]?.[i] === "number");
   if (!data.length) return "<p>No matching records.</p>";
@@ -279,7 +314,7 @@ function table(key, headers, rows, formats = {}, limit = 0) {
     data = data.slice(offset, offset + limit);
   }
   return (
-    `<div class="scroll"><table><thead><tr>${headers.map((h, i) => `<th class="${numeric[i] ? "num" : ""}"><button class="sort" data-action="sort" data-value="${key}:${i}">${esc(h)} ${col === i ? (dir === 1 ? "↑" : "↓") : "↕"}</button></th>`).join("")}</tr></thead><tbody>${data
+    `<div class="scroll"><table><thead><tr>${headers.map((h, i) => `<th class="${numeric[i] ? "num" : ""}"><button class="sort" data-action="sort" data-value="${key}:${i}">${esc(h)} ${col === i ? (dir === 1 ? "↑" : "↓") : "↕"}</button>${hint(key === "pivot" && i > 0 && i < headers.length - 1 ? f.value : h)}</th>`).join("")}</tr></thead><tbody>${data
       .map(
         (r) =>
           "<tr>" +
@@ -310,8 +345,9 @@ function archiveTable(a, key) {
       r.tier ?? "—",
       r.full ? "Full" : "Slices",
       r.size_bytes,
+      r.repo_id,
     ]),
-    { 1: pill, 4: bytes },
+    { 0: (v, r) => button("archive", v, r[5]), 1: pill, 4: bytes },
   );
 }
 function bandwidth() {
@@ -327,14 +363,24 @@ function bandwidth() {
       .map((n) => button("range", (minute === n ? "✓ " : "") + n + "m", n))
       .join("") +
     "</div>" +
-    chart(
-      ["Upload", "Download"].map((name) => ({
-        name,
-        fmt: rate,
-        values: a.map((r) => r[name.toLowerCase() + "_rate_bps"]),
-      })),
-      a.map((x) => clock(x.timestamp)),
-    ) +
+    (() => {
+      const lines = ["Upload", "Download"].map((name) => ({
+          name,
+          fmt: rate,
+          values: a.map((r) => r[name.toLowerCase() + "_rate_bps"]),
+        })),
+        labels = a.map((x) => clock(x.timestamp));
+      return (
+        (prefs.split
+          ? '<div class="split">' +
+            lines.map((l, i) => chart([l], labels, "Area", i)).join("") +
+            "</div>"
+          : chart(lines, labels)) +
+        '<div class="group tools">' +
+        button("split", prefs.split ? "Overlay charts" : "Split charts") +
+        "</div>"
+      );
+    })() +
     pair(
       "Upload limit",
       snapshot.max_upload_bps ? rate(snapshot.max_upload_bps) : "Unlimited",
@@ -352,7 +398,8 @@ function storage() {
     pair(
       "Volume used",
       percent(snapshot.disk_used_bytes, snapshot.disk_total_bytes),
-    )
+    ) +
+    diskPanel()
   );
 }
 function awards(full) {
@@ -366,7 +413,7 @@ function awards(full) {
     (full ? a : a.filter((x) => x.earned).slice(-3))
       .map(
         (m, i) =>
-          `<div class="${full ? "panel" : ""} award"><svg viewBox="0 0 48 50"><path d="M24 2L45 13V36L24 48L3 36V13Z" fill="#191921" stroke="${m.earned ? colors[i % 6] : "#666"}" stroke-width="2"/><path d="${m.earned ? "M13 25L21 33L35 17" : "M15 25H33"}" stroke="${m.earned ? colors[i % 6] : "#666"}" fill="none" stroke-width="3"/></svg><div><b>${esc(m.name)}</b><small>${esc(m.description)}</small>${full ? "<small>" + esc(m.earned ? "Earned locally " + (m.earned_at || "").slice(0, 10) : "In progress") + "</small>" : ""}</div></div>`,
+          `<div class="${full ? "panel" : ""} award"><svg viewBox="0 0 48 50"><path d="M24 2L45 13V36L24 48L3 36V13Z" fill="#191921" stroke="${m.earned ? colors[i % 6] : "#666"}" stroke-width="2"/><path d="${badgePaths[i % badgePaths.length]}" stroke="${m.earned ? colors[i % 6] : "#666"}" fill="none" stroke-width="3"/></svg><div><b>${esc(m.name)}</b><small>${esc(m.description)}</small>${full ? "<small>" + esc(m.earned ? "Earned locally " + (m.earned_at || "").slice(0, 10) : "In progress") + "</small>" : ""}</div></div>`,
       )
       .join("") +
     (full ? "</div>" : '<a href="#badges">All local milestones →</a>')
@@ -377,9 +424,10 @@ function overview() {
     blocks = {
       Bandwidth: bandwidth,
       Storage: storage,
-      "Archive activity": () =>
+      "Active transfers": liveFiles,
+      "Adopted archives": () =>
         archiveTable(a.slice(0, 5), "top") +
-        '<p><a href="#archives">All assignments →</a></p>',
+        '<p><a href="#archives">All archives →</a></p>',
       Milestones: () => awards(false),
       "Daily uploads": () =>
         dailyChart(stats.recent_daily || [], "uploaded", "Bars"),
@@ -417,7 +465,7 @@ function overview() {
     visible
       .map(
         (k, i) =>
-          `<section class="panel ${i === visible.length - 1 && i % 2 === 0 ? "full" : ""}" draggable="${editing}" data-module="${k}">${editing ? `<div class="group move">⠿ ${button("up", "Earlier", k) + button("down", "Later", k) + button("hide", "Hide", k)}</div>` : ""}<h2>${k}</h2>${blocks[k]()}</section>`,
+          `<section class="panel ${k === "Active transfers" || k === "Daily uploads" ? "full" : ""}" draggable="${editing}" data-module="${k}">${editing ? `<div class="group move">⠿ ${button("up", "Earlier", k) + button("down", "Later", k) + button("hide", "Hide", k)}</div>` : ""}<h2>${esc(k)}${hint(k)}</h2>${blocks[k]()}</section>`,
       )
       .join("") +
     "</div>"
@@ -492,7 +540,11 @@ function historyView() {
       a.map((x) => clock(x.time)),
       a.map((x) => x[f.metric]),
       f.metric,
-      ["RSS", "Go heap"].includes(f.metric) ? bytes : number,
+      f.metric.endsWith("speed")
+        ? (v) => bytes(v) + "/s"
+        : ["RSS", "Go heap"].includes(f.metric)
+          ? bytes
+          : number,
       f.chart,
     );
     note =
@@ -525,9 +577,17 @@ function historyView() {
           x.downloaded,
           x.downloaded ? x.uploaded / x.downloaded : null,
         ]),
-        { 1: bytes, 2: bytes, 3: (v) => (v === null ? "—" : number(v) + "×") },
+        {
+          0: (v) => button("day", v === selectedDay ? "▾ " + v : "▸ " + v, v),
+          1: bytes,
+          2: bytes,
+          3: (v) => (v === null ? "—" : number(v) + "×"),
+        },
       ),
-    )
+    ) +
+    (selectedDay && daily.some((x) => x.date === selectedDay)
+      ? deliveryTable(selectedDay)
+      : "")
   );
 }
 function pivot(a) {
@@ -552,7 +612,7 @@ function pivot(a) {
     v.reduce((s, n) => s + n, 0),
   ]);
   let max = Math.max(1, ...data.map((r) => Math.max(...r.slice(1, -1))));
-  let fmt = f.value === "Files" ? number : bytes,
+  let fmt = ["Files", "Sessions"].includes(f.value) ? number : bytes,
     formats = {};
   cols.forEach(
     (_, i) =>
@@ -568,6 +628,8 @@ function pivot(a) {
 function fileView() {
   let a = files.filter(
     (x) =>
+      matchesFlow(x.flow, f.flow) &&
+      (f.drive === "All" || x.Drive === f.drive) &&
       (f.repo === "All" || x.Repository === f.repo) &&
       (f.format === "All" || x.Extension === f.format) &&
       (f.status === "All" || x.State === f.status) &&
@@ -577,20 +639,39 @@ function fileView() {
   );
   let size = a.reduce((n, r) => n + r.Size, 0),
     done = a.reduce((n, r) => n + r.Completed, 0);
-  let grid = table(
-    "Files",
-    [
+  const filesByID = new Map(a.map((x) => [x.id, x]));
+  const headers = [
       "File",
+      "Direction",
+      "Upload ≈",
+      "Download",
+      "Sent ≈",
+      "Received",
+      "Sessions",
+      "Recipients",
+      "Addresses",
+      "Last sent",
       "Repository",
+      "Drive",
       "Extension",
       "Size",
       "Drive %",
       "Completed",
       "Progress",
     ],
-    a.map((x) => [
+    rows = a.map((x) => [
       x.path,
+      x.Direction,
+      x.flow?.up || 0,
+      x.flow?.down || 0,
+      x["Sent ≈"],
+      x.Received,
+      x.Sessions,
+      x.flow?.peers.size || 0,
+      x.flow?.addresses.size || 0,
+      x.flow?.last_sent || 0,
       x.Repository,
+      x.Drive,
       x.Extension,
       x.Size,
       snapshot.disk_total_bytes
@@ -600,17 +681,51 @@ function fileView() {
       x.Size ? (100 * x.Completed) / x.Size : null,
       x.id,
     ]),
-    {
-      0: (v, r) =>
-        `<button class="link" data-action="trace" data-value="${esc(r[7])}" aria-pressed="${selection.has(r[7])}">${selection.has(r[7]) ? "✓ " : "＋ "}${esc(v)}</button>`,
-      3: bytes,
-      4: (v) =>
-        v == null ? "—" : v > 0 && v < 0.01 ? "&lt;0.01%" : number(v) + "%",
+    formats = {
+      0: (v, r) => {
+        const id = r.at(-1),
+          x = fileStats.get(id);
+        return (
+          (x
+            ? fileButton(x)
+            : esc(v) +
+              '<small style="display:block">' +
+              esc(filesByID.get(id)?.Repository) +
+              "</small>") +
+          "<div>" +
+          button("trace", selection.has(id) ? "Remove trace" : "Compare", id) +
+          "</div>"
+        );
+      },
+      1: flowLabel,
+      2: rate,
+      3: rate,
+      4: bytes,
       5: bytes,
-      6: (v) => (v == null ? "—" : number(v) + "%"),
-    },
+      9: stamp,
+      13: bytes,
+      14: (v) =>
+        v == null ? "—" : v > 0 && v < 0.01 ? "&lt;0.01%" : number(v) + "%",
+      15: bytes,
+      16: (v) => (v == null ? "—" : number(v) + "%"),
+    };
+  const columns = prefs.deliveryView
+    ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    : [0, 1, 11, 12, 13, 14, 15, 16];
+  const grid = table(
+    "Files",
+    columns.map((i) => headers[i]),
+    rows.map((r) => [...columns.map((i) => r[i]), r.at(-1)]),
+    Object.fromEntries(columns.map((c, i) => [i, formats[c]])),
     100,
   );
+  // Keep every inventory field in the CSV even when displaying one group.
+  const index = new Map(rows.map((r) => [r.at(-1), r]));
+  exportsByName.Files = [
+    headers,
+    ...exportsByName.Files.slice(1).map((r) => index.get(r.at(-1))),
+  ];
+
   let selected = [...selection]
     .map((id) => files.find((x) => x.id === id))
     .filter(Boolean);
@@ -664,7 +779,11 @@ function fileView() {
     history +
     panel(
       "File inventory",
-      "<p>Choose up to six filenames to compare completion. Sizes describe assigned torrent files, including partial downloads.</p>" +
+      button(
+        "fileColumns",
+        prefs.deliveryView ? "Show storage" : "Show transfers",
+      ) +
+        "<p>Rates reflect the latest sample. File totals cover seven UTC dates. Select a linked file for records or compare up to six completion traces.</p>" +
         grid,
     )
   );
@@ -716,6 +835,7 @@ function render() {
           "Snapshot",
         ],
       ]) +
+      peerLinks() +
       panel(
         "Torrent activity · current torrent lifetime",
         table(
@@ -759,6 +879,7 @@ function render() {
         "Daily uploads",
         dailyChart(stats.recent_daily || [], "uploaded", "Bars"),
       ) +
+      deliveryTable() +
       panel(
         "Preservation",
         pair("Tier 0", a.filter((x) => x.tier === 0).length) +
@@ -769,13 +890,24 @@ function render() {
             ratio(stats.lifetime_uploaded, snapshot.used_bytes),
           ),
       ),
-    Badges: () => panel("Local milestones", awards(true)),
+    Badges: () => goals() + panel("Local milestones", awards(true)),
   };
   let scroll = [...el.querySelectorAll(".scroll")].map((e) => [
     e.scrollLeft,
     e.scrollTop,
   ]);
-  el.innerHTML = views[page]();
+  hideTip();
+  el.innerHTML =
+    (!extra.delivery
+      ? '<p class="gold">File transfer telemetry is unavailable. Enable the embedded seeder and metrics listener.</p>'
+      : "") +
+    (extra.delivery?.limited
+      ? '<p class="gold">Some file records could not be attributed or exceeded collection limits. Totals are partial.</p>'
+      : "") +
+    (extra.delivery?.unsaved
+      ? '<p class="gold">Transfer history could not be saved. Retrying.</p>'
+      : "") +
+    views[page]();
   el.querySelectorAll(".scroll").forEach((e, i) => {
     if (scroll[i]) e.scrollTo(...scroll[i]);
   });
@@ -821,6 +953,8 @@ function sample() {
     "CPU %": cpu == null ? null : cpu / 10000,
     "Read IOPS": diff("rios"),
     "Write IOPS": diff("wios"),
+    "Read speed": diff("rbytes"),
+    "Write speed": diff("wbytes"),
   });
   if (system.length > 720) system.shift();
 }
@@ -840,6 +974,8 @@ function capture() {
   }
 }
 function update() {
+  deliveryRows = extra.delivery?.rows || [];
+  fileStats = grouped(deliveryRows);
   let names = extra.names || {},
     adopted = new Map((snapshot.adopted || []).map((x) => [x.repo_id, x]));
   records = (extra.torrents || []).map((t) => ({
@@ -850,8 +986,16 @@ function update() {
     (t.files || []).map((x) => {
       let a = adopted.get(t.name),
         name = x.path.split("/").at(-1);
+      const id = JSON.stringify([t.hash, x.path]),
+        flow = fileStats.get(id);
       return {
-        id: JSON.stringify([t.hash, x.path]),
+        id,
+        flow,
+        Direction: direction(flow),
+        Drive: x.drive || "Unknown",
+        "Sent ≈": flow?.sent || 0,
+        Received: flow?.received || 0,
+        Sessions: flow?.sessions || 0,
         path: x.path,
         Repository: t.name,
         Extension: name.includes(".")
@@ -905,6 +1049,7 @@ async function poll() {
       controls();
     if (
       !editing &&
+      !$("detail").open &&
       !$("content").contains(document.activeElement) &&
       !$("content").querySelector(".plot:hover") &&
       !drag
@@ -955,6 +1100,34 @@ document.addEventListener("click", (e) => {
   switch (action) {
     case "export":
       return download(v);
+    case "fileColumns":
+      prefs.deliveryView = !prefs.deliveryView;
+      delete sorts.Files;
+      offset = 0;
+      save();
+      break;
+    case "archive":
+      Object.assign(f, {
+        query: "",
+        repo: v,
+        drive: "All",
+        flow: "All",
+        status: "All",
+        format: "All",
+      });
+      location.hash = "files";
+      return;
+    case "detail":
+      return showFile(v, b.dataset.day);
+    case "closeDetail":
+      return $("detail").close();
+    case "day":
+      selectedDay = selectedDay === v ? "" : v;
+      break;
+    case "split":
+      prefs.split = !prefs.split;
+      save();
+      break;
     case "range":
       minute = Number(v);
       break;
@@ -968,6 +1141,9 @@ document.addEventListener("click", (e) => {
       break;
     case "clear":
       Object.assign(f, {
+        flow: "All",
+        drive: "All",
+        network: "All",
         query: "",
         format: "All",
         repo: "All",
@@ -987,6 +1163,8 @@ document.addEventListener("click", (e) => {
       let [key, i] = v.split(":"),
         old = sorts[key];
       sorts[key] = [+i, old?.[0] === +i ? -old[1] : 1];
+      if (key === "endpoints" || key === "runs")
+        return showFile(detailID, detailDate);
       offset = 0;
       break;
     }

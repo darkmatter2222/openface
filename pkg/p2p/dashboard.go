@@ -1,6 +1,10 @@
 package p2p
 
-import "github.com/anacrolix/torrent"
+import (
+	"os"
+
+	"github.com/anacrolix/torrent"
+)
 
 // DashboardTorrent reports payload at the granularity exposed by the client.
 // One file read can serve many purposes, so never use disk reads as uploads.
@@ -14,6 +18,7 @@ type DashboardTorrent struct {
 }
 
 type DashboardFile struct {
+	Drive     string `json:"drive,omitempty"`
 	Path      string `json:"path"`
 	Size      int64  `json:"size"`
 	Completed int64  `json:"completed"`
@@ -23,6 +28,10 @@ type DashboardFile struct {
 func (e *Engine) DashboardInventory(limit int) (out []DashboardTorrent, truncated bool) {
 	if e == nil || e.client == nil {
 		return
+	}
+	root, _ := os.OpenRoot(e.dataDir)
+	if root != nil {
+		defer root.Close()
 	}
 	for _, t := range e.client.Torrents() {
 		stats := t.Stats()
@@ -40,7 +49,7 @@ func (e *Engine) DashboardInventory(limit int) (out []DashboardTorrent, truncate
 					truncated = true
 					break
 				}
-				item.Files = append(item.Files, DashboardFile{path, f.Length(), f.BytesCompleted()})
+				item.Files = append(item.Files, DashboardFile{Path: path, Size: f.Length(), Completed: f.BytesCompleted(), Drive: fileVolume(root, f.Path())})
 				limit--
 			}
 		}
