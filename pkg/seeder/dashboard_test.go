@@ -101,7 +101,7 @@ func TestDashboardRequestBoundaries(t *testing.T) {
 	}
 	defer d.Close()
 	h := d.MetricsHandler()
-	for _, path := range []string{"/dashboard", "/dashboard/app.js", "/dashboard/app.css", "/api/dashboard"} {
+	for _, path := range []string{"/dashboard", "/dashboard/app.js", "/dashboard/insights.js", "/dashboard/app.css", "/api/dashboard"} {
 		for _, tc := range []struct {
 			name, method, host, origin, site string
 			status                           int

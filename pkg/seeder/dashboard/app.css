@@ -824,16 +824,6 @@ td button.link {
 th {
   white-space: nowrap;
 }
-#detail {
-  width: min(1080px, 96vw);
-  max-height: 92vh;
-}
-#detail .big {
-  font-size: 22px;
-}
-#detail .scroll {
-  margin: 16px 0;
-}
 .disk-io {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -845,37 +835,13 @@ th {
   border-radius: 8px;
   padding: 9px 12px;
 }
-.disk-io b,
-.filename small {
-  display: block;
-  margin-top: 4px;
-}
 .disk-io b {
+  display: block;
+  margin: 3px 0;
   font-size: 18px;
 }
 .split .plot svg {
   height: 104px;
-}
-.filename {
-  display: block;
-  overflow-wrap: anywhere;
-  white-space: normal;
-  max-width: 100%;
-  text-align: left;
-  font-weight: 600;
-}
-[data-action="trace"] {
-  padding: 3px 7px;
-  margin-top: 5px;
-  font-size: 11px;
-}
-[data-action="archive"],
-[data-action="day"] {
-  background: none;
-  border: none;
-  color: var(--blue);
-  padding-left: 0;
-  text-align: left;
 }
 #modules .ring {
   height: 134px;
@@ -892,15 +858,6 @@ th {
   display: inline-block;
   max-width: 100px;
 }
-#modules .axis {
-  gap: 4px;
-}
-#content .award svg {
-  width: 60px;
-}
-#content .award {
-  margin: 5px 0;
-}
 @media (max-width: 780px) {
   .info {
     height: 19px;
@@ -909,34 +866,4 @@ th {
   .disk-io div {
     padding: 8px;
   }
-}
-
-.pill.blue {
-  color: var(--blue);
-  background: #112938;
-}
-.pill.good {
-  color: var(--mint);
-  background: #132c24;
-}
-#content th .info {
-  vertical-align: middle;
-}
-#content .filename {
-  min-width: min(240px, 60vw);
-}
-#content .filename small {
-  font-weight: 400;
-}
-#content .disk-io small {
-  white-space: nowrap;
-}
-#content .disk-io {
-  gap: 6px;
-}
-#content .disk-io div {
-  padding: 9px;
-}
-#content .disk-io b {
-  margin: 3px 0;
 }

@@ -38,6 +38,7 @@ const percent = (v, total) =>
   total > 0 ? number((v * 100) / total) + "%" : "—";
 const ratio = (a, b) => (b > 0 ? number(a / b) + "×" : "—");
 function precise(value) {
+  if (!Number.isFinite(value)) return "—";
   return value > 0 && value < 0.1
     ? value.toLocaleString("en-US", { maximumSignificantDigits: 3 })
     : number(value);
@@ -70,8 +71,7 @@ const defaultPrefs = () => ({
   order: [
     "Bandwidth",
     "Storage",
-    "Active transfers",
-    "Adopted archives",
+    "Archive activity",
     "Milestones",
     "Daily uploads",
   ],
@@ -80,16 +80,6 @@ const defaultPrefs = () => ({
 let prefs = defaultPrefs();
 try {
   let p = JSON.parse(localStorage.openfaceDashboard);
-  if (Array.isArray(p?.order) && Array.isArray(p.hidden)) {
-    p.order = p.order.map((k) =>
-      k === "Archive activity" ? "Adopted archives" : k,
-    );
-    p.hidden = p.hidden.map((k) =>
-      k === "Archive activity" ? "Adopted archives" : k,
-    );
-    if (!p.order.includes("Active transfers"))
-      p.order.splice(2, 0, "Active transfers");
-  }
   if (
     Array.isArray(p.order) &&
     p.order.length === prefs.order.length &&
@@ -124,9 +114,6 @@ let files = [],
   exportsByName = {},
   offset = 0;
 const f = {
-  flow: "All",
-  drive: "All",
-  network: "All",
   query: "",
   format: "All",
   repo: "All",
@@ -145,7 +132,6 @@ function select(key, label, items) {
 }
 function controls() {
   let html = "";
-  if (page === "Network") html = select("network", "Direction", flowOptions);
   if (page === "History")
     html =
       select("metric", "Measure", [
@@ -178,33 +164,16 @@ function controls() {
     if (page === "Files") {
       let unique = (k) => ["All", ...new Set(files.map((x) => x[k]).sort())];
       html +=
-        select("flow", "Direction", flowOptions) +
-        select("drive", "Drive", unique("Drive")) +
         select("format", "Extension", unique("Extension")) +
         select("repo", "Repository", unique("Repository")) +
         select("status", "State", ["All", "Complete", "Partial", "Pending"]) +
         button("pivot", f.pivot ? "Hide heatmap" : "Show pivot heatmap");
       if (f.pivot) {
-        let dims = [
-          "Extension",
-          "Drive",
-          "Repository",
-          "State",
-          "Tier",
-          "Catalog",
-          "Direction",
-        ];
+        let dims = ["Extension", "Repository", "State", "Tier", "Catalog"];
         html +=
           select("row", "Rows", dims) +
           select("column", "Columns", dims) +
-          select("value", "Value", [
-            "Size",
-            "Files",
-            "Completed",
-            "Sent ≈",
-            "Received",
-            "Sessions",
-          ]) +
+          select("value", "Value", ["Size", "Files", "Completed"]) +
           button("swap", "Swap axes") +
           button("export", "Pivot CSV ↓", "pivot");
       }
@@ -240,7 +209,11 @@ function navigate() {
   window.scrollTo(0, 0);
 }
 function chart(lines, labels, type = "Area", colorStart = 0) {
-  if (!labels.length) return "<p>Waiting for samples…</p>";
+  if (
+    !labels.length ||
+    lines.some((l) => l.values.some((v) => !Number.isFinite(v)))
+  )
+    return "<p>Waiting for samples…</p>";
   const peak = Math.max(...lines.flatMap((l) => l.values));
   const { name, fmt } = lines[0];
   // Choose rounded steps in the displayed units, then plot raw values.
@@ -369,9 +342,8 @@ function archiveTable(a, key) {
       r.tier ?? "—",
       r.full ? "Full" : "Slices",
       r.size_bytes,
-      r.repo_id,
     ]),
-    { 0: (v, r) => button("archive", v, r[5]), 1: pill, 4: bytes },
+    { 1: pill, 4: bytes },
   );
 }
 function bandwidth() {
@@ -437,7 +409,7 @@ function awards(full) {
     (full ? a : a.filter((x) => x.earned).slice(-3))
       .map(
         (m, i) =>
-          `<div class="${full ? "panel" : ""} award"><svg viewBox="0 0 48 50"><path d="M24 2L45 13V36L24 48L3 36V13Z" fill="#191921" stroke="${m.earned ? colors[i % 6] : "#666"}" stroke-width="2"/><path d="${badgePaths[i % badgePaths.length]}" stroke="${m.earned ? colors[i % 6] : "#666"}" fill="none" stroke-width="3"/></svg><div><b>${esc(m.name)}</b><small>${esc(m.description)}</small>${full ? "<small>" + esc(m.earned ? "Earned locally " + (m.earned_at || "").slice(0, 10) : "In progress") + "</small>" : ""}</div></div>`,
+          `<div class="${full ? "panel" : ""} award"><svg viewBox="0 0 48 50"><path d="M24 2L45 13V36L24 48L3 36V13Z" fill="#191921" stroke="${m.earned ? colors[i % 6] : "#666"}" stroke-width="2"/><path d="${m.earned ? "M13 25L21 33L35 17" : "M15 25H33"}" stroke="${m.earned ? colors[i % 6] : "#666"}" fill="none" stroke-width="3"/></svg><div><b>${esc(m.name)}</b><small>${esc(m.description)}</small>${full ? "<small>" + esc(m.earned ? "Earned locally " + (m.earned_at || "").slice(0, 10) : "In progress") + "</small>" : ""}</div></div>`,
       )
       .join("") +
     (full ? "</div>" : '<a href="#badges">All local milestones →</a>')
@@ -448,10 +420,9 @@ function overview() {
     blocks = {
       Bandwidth: bandwidth,
       Storage: storage,
-      "Active transfers": liveFiles,
-      "Adopted archives": () =>
+      "Archive activity": () =>
         archiveTable(a.slice(0, 5), "top") +
-        '<p><a href="#archives">All archives →</a></p>',
+        '<p><a href="#archives">All assignments →</a></p>',
       Milestones: () => awards(false),
       "Daily uploads": () =>
         dailyChart(stats.recent_daily || [], "uploaded", "Bars"),
@@ -489,7 +460,7 @@ function overview() {
     visible
       .map(
         (k, i) =>
-          `<section class="panel ${k === "Active transfers" || k === "Daily uploads" ? "full" : ""}" draggable="${editing}" data-module="${k}">${editing ? `<div class="group move">⠿ ${button("up", "Earlier", k) + button("down", "Later", k) + button("hide", "Hide", k)}</div>` : ""}<h2>${esc(k)}${hint(k)}</h2>${blocks[k]()}</section>`,
+          `<section class="panel ${i === visible.length - 1 && i % 2 === 0 ? "full" : ""}" draggable="${editing}" data-module="${k}">${editing ? `<div class="group move">⠿ ${button("up", "Earlier", k) + button("down", "Later", k) + button("hide", "Hide", k)}</div>` : ""}<h2>${esc(k)}${hint(k)}</h2>${blocks[k]()}</section>`,
       )
       .join("") +
     "</div>"
@@ -576,10 +547,10 @@ function historyView() {
       f.chart,
     );
     note =
-      "Browser session · UTC · CPU and IOPS cover the visible cgroup, potentially including other workloads. Missing counters are omitted.";
+      "Browser session · UTC · CPU and disk rates cover the visible cgroup, potentially including other workloads. Missing counters are omitted.";
     if (!a.length)
       html =
-        "<p>No samples available yet. CPU and IOPS need two readings and visible Linux cgroup v2 counters.</p>";
+        "<p>No samples available yet. CPU and disk rates need two readings and visible Linux cgroup v2 counters.</p>";
   }
   const latest = system.at(-1) || {};
   return (
@@ -605,17 +576,9 @@ function historyView() {
           x.downloaded,
           x.downloaded ? x.uploaded / x.downloaded : null,
         ]),
-        {
-          0: (v) => button("day", v === selectedDay ? "▾ " + v : "▸ " + v, v),
-          1: bytes,
-          2: bytes,
-          3: (v) => (v === null ? "—" : number(v) + "×"),
-        },
+        { 1: bytes, 2: bytes, 3: (v) => (v === null ? "—" : number(v) + "×") },
       ),
-    ) +
-    (selectedDay && daily.some((x) => x.date === selectedDay)
-      ? deliveryTable(selectedDay)
-      : "")
+    )
   );
 }
 function pivot(a) {
@@ -640,7 +603,7 @@ function pivot(a) {
     v.reduce((s, n) => s + n, 0),
   ]);
   let max = Math.max(1, ...data.map((r) => Math.max(...r.slice(1, -1))));
-  let fmt = ["Files", "Sessions"].includes(f.value) ? number : bytes,
+  let fmt = f.value === "Files" ? number : bytes,
     formats = {};
   cols.forEach(
     (_, i) =>
@@ -656,8 +619,6 @@ function pivot(a) {
 function fileView() {
   let a = files.filter(
     (x) =>
-      matchesFlow(x.flow, f.flow) &&
-      (f.drive === "All" || x.Drive === f.drive) &&
       (f.repo === "All" || x.Repository === f.repo) &&
       (f.format === "All" || x.Extension === f.format) &&
       (f.status === "All" || x.State === f.status) &&
@@ -667,39 +628,20 @@ function fileView() {
   );
   let size = a.reduce((n, r) => n + r.Size, 0),
     done = a.reduce((n, r) => n + r.Completed, 0);
-  const filesByID = new Map(a.map((x) => [x.id, x]));
-  const headers = [
+  let grid = table(
+    "Files",
+    [
       "File",
-      "Direction",
-      "Upload ≈",
-      "Download",
-      "Sent ≈",
-      "Received",
-      "Sessions",
-      "Recipients",
-      "Addresses",
-      "Last sent",
       "Repository",
-      "Drive",
       "Extension",
       "Size",
       "Drive %",
       "Completed",
       "Progress",
     ],
-    rows = a.map((x) => [
+    a.map((x) => [
       x.path,
-      x.Direction,
-      x.flow?.up || 0,
-      x.flow?.down || 0,
-      x["Sent ≈"],
-      x.Received,
-      x.Sessions,
-      x.flow?.peers.size || 0,
-      x.flow?.addresses.size || 0,
-      x.flow?.last_sent || 0,
       x.Repository,
-      x.Drive,
       x.Extension,
       x.Size,
       snapshot.disk_total_bytes
@@ -709,51 +651,17 @@ function fileView() {
       x.Size ? (100 * x.Completed) / x.Size : null,
       x.id,
     ]),
-    formats = {
-      0: (v, r) => {
-        const id = r.at(-1),
-          x = fileStats.get(id);
-        return (
-          (x
-            ? fileButton(x)
-            : esc(v) +
-              '<small style="display:block">' +
-              esc(filesByID.get(id)?.Repository) +
-              "</small>") +
-          "<div>" +
-          button("trace", selection.has(id) ? "Remove trace" : "Compare", id) +
-          "</div>"
-        );
-      },
-      1: flowLabel,
-      2: rate,
-      3: rate,
-      4: bytes,
-      5: bytes,
-      9: stamp,
-      13: bytes,
-      14: (v) =>
+    {
+      0: (v, r) =>
+        `<button class="link" data-action="trace" data-value="${esc(r[7])}" aria-pressed="${selection.has(r[7])}">${selection.has(r[7]) ? "✓ " : "＋ "}${esc(v)}</button>`,
+      3: bytes,
+      4: (v) =>
         v == null ? "—" : v > 0 && v < 0.01 ? "&lt;0.01%" : number(v) + "%",
-      15: bytes,
-      16: (v) => (v == null ? "—" : number(v) + "%"),
-    };
-  const columns = prefs.deliveryView
-    ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-    : [0, 1, 11, 12, 13, 14, 15, 16];
-  const grid = table(
-    "Files",
-    columns.map((i) => headers[i]),
-    rows.map((r) => [...columns.map((i) => r[i]), r.at(-1)]),
-    Object.fromEntries(columns.map((c, i) => [i, formats[c]])),
+      5: bytes,
+      6: (v) => (v == null ? "—" : number(v) + "%"),
+    },
     100,
   );
-  // Keep every inventory field in the CSV even when displaying one group.
-  const index = new Map(rows.map((r) => [r.at(-1), r]));
-  exportsByName.Files = [
-    headers,
-    ...exportsByName.Files.slice(1).map((r) => index.get(r.at(-1))),
-  ];
-
   let selected = [...selection]
     .map((id) => files.find((x) => x.id === id))
     .filter(Boolean);
@@ -807,11 +715,7 @@ function fileView() {
     history +
     panel(
       "File inventory",
-      button(
-        "fileColumns",
-        prefs.deliveryView ? "Show storage" : "Show transfers",
-      ) +
-        "<p>Rates reflect the latest sample. File totals cover seven UTC dates. Select a linked file for records or compare up to six completion traces.</p>" +
+      "<p>Choose up to six filenames to compare completion. Sizes describe assigned torrent files, including partial downloads.</p>" +
         grid,
     )
   );
@@ -863,7 +767,6 @@ function render() {
           "Snapshot",
         ],
       ]) +
-      peerLinks() +
       panel(
         "Torrent activity · current torrent lifetime",
         table(
@@ -907,7 +810,6 @@ function render() {
         "Daily uploads",
         dailyChart(stats.recent_daily || [], "uploaded", "Bars"),
       ) +
-      deliveryTable() +
       panel(
         "Preservation",
         pair("Tier 0", a.filter((x) => x.tier === 0).length) +
@@ -918,24 +820,14 @@ function render() {
             ratio(stats.lifetime_uploaded, snapshot.used_bytes),
           ),
       ),
-    Badges: () => goals() + panel("Local milestones", awards(true)),
+    Badges: () => panel("Local milestones", awards(true)),
   };
   let scroll = [...el.querySelectorAll(".scroll")].map((e) => [
     e.scrollLeft,
     e.scrollTop,
   ]);
   hideTip();
-  el.innerHTML =
-    (!extra.delivery
-      ? '<p class="gold">File transfer telemetry is unavailable. Enable the embedded seeder and metrics listener.</p>'
-      : "") +
-    (extra.delivery?.limited
-      ? '<p class="gold">Some file records could not be attributed or exceeded collection limits. Totals are partial.</p>'
-      : "") +
-    (extra.delivery?.unsaved
-      ? '<p class="gold">Transfer history could not be saved. Retrying.</p>'
-      : "") +
-    views[page]();
+  el.innerHTML = views[page]();
   el.querySelectorAll(".scroll").forEach((e, i) => {
     if (scroll[i]) e.scrollTo(...scroll[i]);
   });
@@ -944,16 +836,7 @@ function download(name) {
   let rows = exportsByName[name];
   if (!rows) return;
   let text = rows
-    .map((r) =>
-      r
-        .slice(0, rows[0].length)
-        .map((x) => {
-          let v = String(x ?? "");
-          if (typeof x === "string" && /^\s*[=+@-]/.test(v)) v = "'" + v;
-          return '"' + v.replaceAll('"', '""') + '"';
-        })
-        .join(","),
-    )
+    .map((r) => r.slice(0, rows[0].length).map(csvCell).join(","))
     .join("\r\n");
   let a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
@@ -968,7 +851,9 @@ function sample() {
   if (elapsed === 0) return;
   function diff(k) {
     let delta = current[k] - previous?.raw[k];
-    return elapsed > 0 && delta >= 0 ? delta / elapsed : null;
+    return elapsed > 0 && Number.isFinite(delta) && delta >= 0
+      ? delta / elapsed
+      : null;
   }
   let cpu = diff("cpu_usec");
   system.push({
@@ -1002,8 +887,6 @@ function capture() {
   }
 }
 function update() {
-  deliveryRows = extra.delivery?.rows || [];
-  fileStats = grouped(deliveryRows);
   let names = extra.names || {},
     adopted = new Map((snapshot.adopted || []).map((x) => [x.repo_id, x]));
   records = (extra.torrents || []).map((t) => ({
@@ -1014,16 +897,8 @@ function update() {
     (t.files || []).map((x) => {
       let a = adopted.get(t.name),
         name = x.path.split("/").at(-1);
-      const id = JSON.stringify([t.hash, x.path]),
-        flow = fileStats.get(id);
       return {
-        id,
-        flow,
-        Direction: direction(flow),
-        Drive: x.drive || "Unknown",
-        "Sent ≈": flow?.sent || 0,
-        Received: flow?.received || 0,
-        Sessions: flow?.sessions || 0,
+        id: JSON.stringify([t.hash, x.path]),
         path: x.path,
         Repository: t.name,
         Extension: name.includes(".")
@@ -1077,8 +952,7 @@ async function poll() {
       controls();
     if (
       !editing &&
-      !$("detail").open &&
-      !$("content").contains(document.activeElement) &&
+      !contentBusy($("content"), document.activeElement) &&
       !$("content").querySelector(".plot:hover") &&
       !drag
     )
@@ -1103,14 +977,16 @@ function move(k, target) {
   render();
 }
 $("content").ondragstart = (e) => {
-  if (editing) drag = e.target.closest("[data-module]")?.dataset.module;
+  if (editing && e.target instanceof Element)
+    drag = e.target.closest("[data-module]")?.dataset.module;
 };
 $("content").ondragover = (e) => {
   if (drag) e.preventDefault();
 };
 $("content").ondrop = (e) => {
   e.preventDefault();
-  move(drag, e.target.closest("[data-module]")?.dataset.module);
+  if (e.target instanceof Element)
+    move(drag, e.target.closest("[data-module]")?.dataset.module);
   drag = null;
 };
 $("content").ondragend = () => (drag = null);
@@ -1122,36 +998,13 @@ $("controls").oninput = (e) => {
   }
 };
 document.addEventListener("click", (e) => {
+  if (!(e.target instanceof Element)) return;
   let b = e.target.closest("[data-action]");
   if (!b) return;
   let { action, value: v } = b.dataset;
   switch (action) {
     case "export":
       return download(v);
-    case "fileColumns":
-      prefs.deliveryView = !prefs.deliveryView;
-      delete sorts.Files;
-      offset = 0;
-      save();
-      break;
-    case "archive":
-      Object.assign(f, {
-        query: "",
-        repo: v,
-        drive: "All",
-        flow: "All",
-        status: "All",
-        format: "All",
-      });
-      location.hash = "files";
-      return;
-    case "detail":
-      return showFile(v, b.dataset.day);
-    case "closeDetail":
-      return $("detail").close();
-    case "day":
-      selectedDay = selectedDay === v ? "" : v;
-      break;
     case "split":
       prefs.split = !prefs.split;
       save();
@@ -1169,9 +1022,6 @@ document.addEventListener("click", (e) => {
       break;
     case "clear":
       Object.assign(f, {
-        flow: "All",
-        drive: "All",
-        network: "All",
         query: "",
         format: "All",
         repo: "All",
@@ -1191,8 +1041,6 @@ document.addEventListener("click", (e) => {
       let [key, i] = v.split(":"),
         old = sorts[key];
       sorts[key] = [+i, old?.[0] === +i ? -old[1] : 1];
-      if (key === "endpoints" || key === "runs")
-        return showFile(detailID, detailDate);
       offset = 0;
       break;
     }

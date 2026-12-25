@@ -10,7 +10,7 @@ const help = {
   ],
   "Peer connections": [
     "Open links across torrents, including idle links.",
-    "One peer on two torrents can count twice. Check the direction to see who is moving data.",
+    "One peer on two torrents can count twice. An open link can be idle.",
   ],
   "Share ratio": [
     "Bytes sent divided by bytes received for the indicated period.",
@@ -56,21 +56,13 @@ const help = {
     "Bytes written to storage per second.",
     "1 MB/s sustained writes about 60 MB a minute, including other work in the group.",
   ],
-  "Active transfers": [
-    "Files with payload moving in the latest sample.",
-    "An idle connection is excluded. A file can send and receive different pieces at once.",
-  ],
   File: [
-    "A file inside an archive. Select it for transfer records.",
-    "Two archives may both contain config.json. Check the repository beneath the name.",
+    "A file inside an archive. Select it to compare local completion over time.",
+    "Two archives may both contain config.json. Check the repository column.",
   ],
   Peers: [
-    "Distinct peer identifiers in this row’s scope.",
-    "Two IDs can share one network address. IDs may change and do not identify people.",
-  ],
-  Addresses: [
-    "Distinct network addresses, ignoring port numbers, within this selection.",
-    "Three peers behind a router may count as one address. Counts do not equal people.",
+    "Active peer connections for this torrent.",
+    "Three connections can include idle peers and complete seeds.",
   ],
   "Local progress": [
     "Local bytes completed divided by file size.",
@@ -88,10 +80,6 @@ const help = {
     "Last suffix in the filename.",
     "Use safetensors to isolate model weights.",
   ],
-  Drive: [
-    "Volume storing the file.",
-    "Matching Linux volume numbers indicate the same filesystem. Unknown means unavailable.",
-  ],
   Archive: [
     "A repository or subset your node has adopted for storage and sharing.",
     "An assignment can cover a whole model or selected slices. It can be idle.",
@@ -104,49 +92,13 @@ const help = {
     "Budget assigned to this archive.",
     "A 200 GB commitment reserves that amount even while files are arriving.",
   ],
-  Sent: [
-    "Payload delivered to peers in the indicated window, including repeated pieces.",
-    "Sending the same 1 GB twice counts as 2 GB.",
-  ],
-  Received: [
-    "Payload your node received in this window.",
-    "1 GB received may include a retry, so local completion can increase by less.",
-  ],
-  Sessions: [
-    "Distinct sending runs for a file and peer. Each endpoint resets at midnight UTC or after five idle minutes.",
-    "Two partial transfers to one peer can count as two sessions. Neither proves a full download.",
-  ],
-  "Copy equivalents": [
-    "Total sent for a file divided by its full size.",
-    "Sending 5 GB of a 2 GB file equals 2.5 copies by volume. No recipient is guaranteed a complete copy.",
-  ],
-  "Last sent": [
-    "Latest outbound activity in the seven-day history, UTC.",
-    "A dash means no sends were observed in this window. Older activity may exist.",
-  ],
   "Connected seeds": [
     "Connected peers reporting a complete torrent.",
     "Three seeds means three possible sources. They may all be idle.",
   ],
-  Peer: [
-    "Local alias for a BitTorrent client ID.",
-    "P03 can open two links. Look at the rates to see what it is doing.",
-  ],
-  Address: [
-    "Masked network endpoint label.",
-    "A02 on two rows means the same address was observed. This may represent a shared router.",
-  ],
-  "Time (UTC)": [
-    "Latest transfer timestamp in UTC.",
-    "14:00 is 2 PM UTC. Dates roll over at midnight UTC.",
-  ],
   Files: [
     "Distinct files within the selection.",
     "A file sent ten times counts once here.",
-  ],
-  "Active days": [
-    "UTC days with outgoing payload in the selected week.",
-    "5 of 7 means you shared on five different dates.",
   ],
   Milestones: [
     "Local achievements measured from node statistics.",
@@ -208,11 +160,11 @@ Object.assign(help, {
   ],
   "Date · UTC": [
     "Calendar day from midnight to midnight UTC.",
-    "Select a recent date to inspect retained file records.",
+    "A transfer at 00:05 UTC belongs to the new day.",
   ],
   "Daily delivery": [
-    "Node totals for each UTC date. File records cover up to seven dates.",
-    "Select yesterday to compare outgoing sessions. Older dates retain totals only.",
+    "Node totals for each recorded UTC date.",
+    "Compare yesterday’s uploaded and downloaded bytes to see which direction was busier.",
   ],
   Uploaded: [
     "Outgoing payload for this row’s day or torrent lifetime.",
@@ -279,50 +231,6 @@ Object.assign(help, {
     "Count of observations in a histogram interval.",
     "10 means ten readings fell in this range.",
   ],
-  "Sent ≈": [
-    "Measured peer uploads allocated to files in request order. Cancellations and reordering can shift bytes between files.",
-    "About 2 GB sent may include repeated pieces. Use torrent totals for exact payload.",
-  ],
-  "Upload ≈": [
-    "Estimated outgoing file rate over the latest sampling interval.",
-    "2 Mbps means this file likely accounted for about 250 KB per second.",
-  ],
-  "Last received": [
-    "Most recent useful incoming block in UTC.",
-    "A dash means no incoming activity was recorded in this selection.",
-  ],
-  Recipients: [
-    "Distinct peer aliases credited with outgoing bytes.",
-    "One peer receiving three files counts once in the summary. Counts use estimated file uploads.",
-  ],
-  "Transfer days": [
-    "UTC dates with traffic recorded by the seeder.",
-    "Three means transfers occurred on three distinct dates.",
-  ],
-  "File delivery": [
-    "Recorded block traffic grouped by file. Downloads count useful blocks, including web seeds.",
-    "5 MB received can be part of a larger file. Retries may change final completion.",
-  ],
-  "First block": [
-    "Time of the first attributed outgoing block in a sending session, UTC.",
-    "An entry at 12:15 means the session began at that sample.",
-  ],
-  "Latest block": [
-    "Most recent attributed outgoing block for that session, UTC.",
-    "The same start and end indicate a transfer within one sample.",
-  ],
-  "Transfer records": [
-    "Daily totals by file, peer and address alias.",
-    "A row with two sessions represents two sending runs to that endpoint on this date.",
-  ],
-  "Peer links": [
-    "Currently connected peers and measured payload rates.",
-    "A peer with zero rates is connected but idle.",
-  ],
-  Direction: [
-    "Movement relative to this node in the latest sample.",
-    "↑ Sending goes to them. ↓ Receiving comes to you. Both means simultaneous traffic.",
-  ],
   "File completion · browser session": [
     "Local bytes observed while this tab was recording.",
     "A flat line means local completion has not increased.",
@@ -359,16 +267,17 @@ function hideTip() {
   $("explain").hidden = true;
 }
 function explain(e) {
+  if (!(e.target instanceof Element)) return;
   const b = e.target.closest("[data-help]");
   if (!b) {
     if (e.type === "click") hideTip();
     return;
   }
-  const k = b.dataset.help,
-    [meaning, example] = help[k],
+  const k = b.dataset.help;
+  if (!Object.hasOwn(help, k)) return;
+  const [meaning, example] = help[k],
     tip = $("explain"),
     box = b.getBoundingClientRect();
-  (b.closest("dialog") || document.body).append(tip);
   tip.innerHTML = `<b>${esc(k)}</b><p>${esc(meaning)}</p><strong>Example</strong> · ${esc(example)}`;
   tip.hidden = false;
   tip.style.left =
@@ -386,7 +295,7 @@ for (const event of ["mouseover", "focusin", "click"])
   document.addEventListener(event, explain);
 for (const event of ["mouseout", "focusout"])
   document.addEventListener(event, (e) => {
-    if (e.target.dataset.help) hideTip();
+    if (e.target instanceof Element && e.target.dataset.help) hideTip();
   });
 document.addEventListener("scroll", hideTip, true);
 document.addEventListener("keydown", (e) => {
@@ -407,321 +316,11 @@ function diskPanel() {
     "</div>"
   );
 }
-let deliveryRows = [],
-  fileStats = new Map(),
-  selectedDay = "",
-  detailID = "",
-  detailDate = "";
-const flowOptions = ["All", "Sending", "Receiving", "Both", "Idle"];
-function direction(x) {
-  return x?.up && x.down
-    ? "Both"
-    : x?.up
-      ? "Sending"
-      : x?.down
-        ? "Receiving"
-        : "Idle";
-}
-function matchesFlow(x, k) {
-  return (
-    k === "All" ||
-    direction(x) === k ||
-    (k === "Sending" && x?.up) ||
-    (k === "Receiving" && x?.down)
-  );
-}
-function flowLabel(v) {
-  return `<span class="pill ${v === "Sending" ? "blue" : v === "Receiving" ? "good" : ""}">${{ Both: "↑↓ ", Sending: "↑ ", Receiving: "↓ " }[v] || ""}${esc(v)}</span>`;
-}
-function grouped(rows) {
-  const groups = new Map();
-  for (const row of rows) {
-    const id = JSON.stringify([row.hash, row.path]);
-    if (!groups.has(id))
-      groups.set(id, {
-        id,
-        path: row.path,
-        repo: extra.names?.[row.hash] || row.hash.slice(0, 12),
-        size: row.size,
-        rows: [],
-        sent: 0,
-        received: 0,
-        sessions: 0,
-        up: 0,
-        down: 0,
-        last_sent: 0,
-        peers: new Set(),
-        addresses: new Set(),
-      });
-    const x = groups.get(id);
-    x.rows.push(row);
-    for (const k of ["sent", "received", "sessions", "up", "down"])
-      x[k] += row[k] || 0;
-    x.last_sent = Math.max(x.last_sent, row.last_sent);
-    if (row.sent && row.peer) x.peers.add(row.peer);
-    if (row.sent && row.address) x.addresses.add(row.address);
-  }
-  return groups;
-}
-const stamp = (v) =>
-  v ? new Date(v * 1000).toISOString().slice(0, 19).replace("T", " ") : "—";
-function fileButton(x, day = "") {
-  return `<button class="link filename" data-action="detail" data-value="${esc(x.id)}" data-day="${esc(day)}">${esc(x.path)}<small>${esc(x.repo)}</small></button>`;
-}
-function liveFiles() {
-  const rows = [...fileStats.values()].filter((x) => x.up || x.down);
-  return (
-    '<div class="row"><small>Latest sample · File uploads estimated</small><a href="#files">Explore files →</a></div>' +
-    (rows.length
-      ? table(
-          "active",
-          ["File", "Direction", "Upload ≈", "Download", "Peers"],
-          rows.map((x) => [
-            x.path,
-            direction(x),
-            x.up,
-            x.down,
-            new Set(
-              x.rows
-                .filter((r) => (r.up || r.down) && r.peer)
-                .map((r) => r.peer),
-            ).size,
-            x,
-          ]),
-          { 0: (_, r) => fileButton(r[5]), 1: flowLabel, 2: rate, 3: rate },
-        )
-      : "<p>No active file transfers in the latest sample.</p>")
-  );
-}
-function deliveryTable(day = "") {
-  const rows = day ? deliveryRows.filter((r) => r.day === day) : deliveryRows;
-  const a = [...(day ? grouped(rows) : fileStats).values()];
-  const outbound = rows.filter((r) => r.sent);
-  const distinct = (k) =>
-    new Set(outbound.map((r) => r[k]).filter(Boolean)).size;
-  const summary = a.length
-    ? cards([
-        ["Sent ≈", bytes(a.reduce((n, x) => n + x.sent, 0)), "Tracked files"],
-        ["Sessions", a.reduce((n, x) => n + x.sessions, 0), "Sending runs"],
-        ["Recipients", distinct("peer"), "Distinct peer IDs"],
-        ["Addresses", distinct("address"), "Distinct addresses"],
-      ])
-    : "";
-  return panel(
-    "File delivery",
-    `<div class="row"><p>${day ? esc(day) + " UTC" : "Last seven UTC dates"} · Outgoing file estimates use request order. Select a file for endpoint totals.</p>${a.length ? button("export", "CSV ↓", "delivery") : ""}</div>` +
-      summary +
-      (a.length
-        ? table(
-            "delivery",
-            [
-              "File",
-              "Sent ≈",
-              "Received",
-              "Sessions",
-              "Recipients",
-              "Addresses",
-              "Copy equivalents",
-              "Last sent",
-            ],
-            a.map((x) => [
-              x.path,
-              x.sent,
-              x.received,
-              x.sessions,
-              x.peers.size,
-              x.addresses.size,
-              x.size ? x.sent / x.size : null,
-              x.last_sent,
-              x,
-            ]),
-            {
-              0: (_, r) => fileButton(r[8], day),
-              1: bytes,
-              2: bytes,
-              6: (v) => (v == null ? "—" : number(v) + "×"),
-              7: stamp,
-            },
-          )
-        : "<p>No file records retained for this period. Recording begins after upgrade and covers seven UTC dates.</p>"),
-  );
-}
-function showFile(id, day) {
-  detailID = id;
-  detailDate = day;
-  const x = fileStats.get(id),
-    dialog = $("detail");
-  if (!x) return;
-  const a = x.rows.filter((r) => !day || day === r.day);
-  const g = grouped(a).get(id);
-  if (!g) return;
-  hideTip();
-  document.body.append($("explain"));
-  dialog.innerHTML =
-    `<div class="row"><h2>Transfer records${hint("Transfer records")}</h2>${button("closeDetail", "Close")}</div><h3>${esc(x.path)}</h3><small>${esc(x.repo)} · ${esc(day || "Last seven UTC dates")}</small>` +
-    cards([
-      ["Sent ≈", bytes(g.sent), "Request order"],
-      ["Received", bytes(g.received), "Useful blocks"],
-      ["Sessions", g.sessions, "Outbound runs"],
-      [
-        "Recipients",
-        g.peers.size,
-        g.addresses.size + (g.addresses.size === 1 ? " address" : " addresses"),
-      ],
-    ]) +
-    pair("Copy equivalents", ratio(g.sent, g.size)) +
-    table(
-      "endpoints",
-      [
-        "Date · UTC",
-        "Peer",
-        "Address",
-        "Sent ≈",
-        "Received",
-        "Sessions",
-        "Last sent",
-        "Last received",
-      ],
-      a.map((r) => [
-        r.day,
-        r.peer || "Web seed",
-        r.address || "—",
-        r.sent,
-        r.received,
-        r.sessions,
-        r.last_sent,
-        r.last_received,
-      ]),
-      { 3: bytes, 4: bytes, 6: stamp, 7: stamp },
-    ) +
-    "<p>UTC · Aliases are local to this node. Sessions count sending runs, not completed copies.</p>" +
-    button("export", "CSV ↓", "endpoints") +
-    runTable(a);
-  if (!dialog.open) dialog.showModal();
-}
-function peerLinks() {
-  const a = (extra.delivery?.links || []).filter((x) =>
-    matchesFlow(x, f.network),
-  );
-  return panel(
-    "Peer links",
-    "<p>↑ You send to them. ↓ They send to you. Totals cover this connection.</p>" +
-      table(
-        "links",
-        [
-          "Peer",
-          "Address",
-          "Torrent",
-          "Direction",
-          "Upload",
-          "Download",
-          "Sent",
-          "Received",
-        ],
-        a.map((r) => [
-          r.peer,
-          r.address || "—",
-          extra.names?.[r.hash] || r.hash.slice(0, 12),
-          direction(r),
-          r.up,
-          r.down,
-          r.sent,
-          r.received,
-        ]),
-        { 3: flowLabel, 4: rate, 5: rate, 6: bytes, 7: bytes },
-      ),
-  );
-}
-const badgePaths = [
-  "M12 33L24 13L36 33M24 14V37M17 27H31M9 18Q3 24 9 30M39 18Q45 24 39 30",
-  "M14 16L34 16L24 35ZM10 16a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M30 16a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M20 35a4 4 0 1 0 8 0a4 4 0 1 0 -8 0",
-  "M11 14Q24 5 37 14V34Q24 43 11 34ZM11 14Q24 23 37 14M11 24Q24 33 37 24",
-  "M10 16H38V36H10ZM16 11V20M32 11V20M11 23H37M18 30L22 33L29 27",
-  "M13 10H35M13 38H35M16 10Q16 20 24 24Q32 28 32 38M32 10Q32 20 24 24Q16 28 16 38M18 34H30",
-  "M24 9L40 17L24 25L8 17ZM8 24L24 32L40 24M8 31L24 39L40 31",
-];
-function goals() {
-  const sent = deliveryRows.filter((r) => r.sent);
-  const metrics = [
-    [
-      "Relay station",
-      "Lifetime",
-      stats.lifetime_uploaded / 1e12,
-      10,
-      "TB sent lifetime",
-    ],
-    [
-      "Wide reach",
-      "Recipients",
-      new Set(sent.map((r) => r.peer).filter(Boolean)).size,
-      25,
-      "recipients in 7 days",
-    ],
-    ["Vault keeper", "Storage", snapshot.used_bytes / 1e12, 3, "TB committed"],
-    [
-      "Full week",
-      "Active days",
-      new Set(sent.map((r) => r.day)).size,
-      7,
-      "days sending this week",
-    ],
-    [
-      "Busy hourglass",
-      "Sessions",
-      sent.reduce((n, r) => n + r.sessions, 0),
-      200,
-      "sessions in 7 days",
-    ],
-    [
-      "Archive circle",
-      "Archive",
-      snapshot.adopted?.length || 0,
-      5,
-      "adopted archives",
-    ],
-  ];
-  return panel(
-    "Milestones",
-    '<small>Current progress · Weekly goals roll forward at midnight UTC.</small><div class="grid">' +
-      metrics
-        .map(([name, k, n, target, label], i) => {
-          const c = colors[i];
-          return `<div class="award panel"><svg viewBox="0 0 60 66"><path d="M30 2L57 17V48L30 64L3 48V17Z" fill="${c}14" stroke="${c}" stroke-width="1.6"/><path transform="translate(6 8)" d="${badgePaths[i]}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1"><b>${name}${hint(k)}</b><small>${number(n)} / ${target} ${label}</small>${bar((n / target) * 100)}<small style="color:${c}">${n >= target ? "Goal reached" : percent(n, target)}</small></div></div>`;
-        })
-        .join("") +
-      "</div>",
-  );
-}
-
-function runTable(rows) {
-  const runs = rows.flatMap((r) =>
-    (r.runs || []).map((x) => [
-      x.start,
-      x.end,
-      r.peer,
-      r.address || "—",
-      x.bytes,
-    ]),
-  );
-  if (!runs.length) return "";
-  return (
-    "<h3>Sending sessions" +
-    hint("Sessions") +
-    "</h3><small>Up to eight recent runs per endpoint per file per UTC date. Uploads are estimates.</small>" +
-    table(
-      "runs",
-      ["First block", "Latest block", "Peer", "Address", "Sent ≈"],
-      runs,
-      { 0: stamp, 1: stamp, 4: bytes },
-    ) +
-    button("export", "Session CSV ↓", "runs")
-  );
-}
 
 // Use the same values for the plotted grid and the HTML labels. Keeping text
 // outside the stretched SVG preserves its size on narrow and split charts.
 function chartScale(peak, whole = false) {
-  if (!peak) return { max: 1, ticks: [1, 0] };
+  if (!Number.isFinite(peak) || peak <= 0) return { max: 1, ticks: [1, 0] };
   const target = peak / 4;
   const magnitude = 10 ** Math.floor(Math.log10(target));
   const step =
@@ -729,8 +328,27 @@ function chartScale(peak, whole = false) {
       .map((n) => n * magnitude)
       .find((n) => n >= target && (!whole || Number.isInteger(n))) || 1;
   const count = Math.max(1, Math.ceil(peak / step));
+  if (!Number.isFinite(count * step)) return { max: peak, ticks: [peak, 0] };
   return {
     max: count * step,
     ticks: Array.from({ length: count + 1 }, (_, i) => (count - i) * step),
   };
+}
+
+// An info button may keep focus after the explanation closes. Preserve other
+// focused controls while allowing the next poll to replace a dismissed hint.
+function contentBusy(content, active) {
+  return (
+    content.contains(active) &&
+    !(active.matches(".info") && $("explain").hidden)
+  );
+}
+function csvCell(x) {
+  let value = String(x ?? "");
+  if (
+    typeof x === "string" &&
+    (/^[\t\r]/.test(value) || /^\s*[=+@-]/.test(value))
+  )
+    value = "'" + value;
+  return '"' + value.replaceAll('"', '""') + '"';
 }

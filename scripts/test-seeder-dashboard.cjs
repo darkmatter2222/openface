@@ -4,9 +4,17 @@ const assert = require("node:assert/strict");
 const vm = require("node:vm");
 const fs = require("node:fs");
 const path = require("node:path");
+const events = {};
+class Element {}
+const tip = { hidden: true };
 const ctx = vm.createContext({
-  document: { addEventListener() {} },
-  extra: { names: { abc: "org/repo" } },
+  document: {
+    addEventListener(name, fn) {
+      events[name] = fn;
+    },
+  },
+  Element,
+  $: () => tip,
   esc: (s) => String(s).replaceAll("<", "&lt;"),
 });
 vm.runInContext(
@@ -17,43 +25,45 @@ vm.runInContext(
   ctx,
 );
 
-test("direction and filters include simultaneous transfers", () => {
-  const both = { up: 1, down: 2 };
-  assert.equal(ctx.direction(both), "Both");
-  for (const v of ["All", "Sending", "Receiving", "Both"])
-    assert.ok(ctx.matchesFlow(both, v));
-  assert.equal(ctx.direction({}), "Idle");
-  assert.equal(ctx.direction({ up: 1 }), "Sending");
-  assert.equal(ctx.direction({ down: 1 }), "Receiving");
+test("tooltip events ignore non-elements and inherited help keys", () => {
+  events.mouseover({ target: null });
+  events.mouseout({ target: {} });
+  const target = Object.assign(new Element(), {
+    dataset: { help: "constructor" },
+    closest() {
+      return this;
+    },
+  });
+  events.click({ target });
+  assert.equal(tip.hidden, true);
 });
-test("group by torrent and relative path, deduplicate recipients, exclude download-only peers", () => {
-  const row = {
-    hash: "abc",
-    path: "<file>",
-    peer: "a",
-    address: "home",
-    sent: 10,
-    received: 3,
-    sessions: 1,
-    last_sent: 10,
-  };
-  const groups = ctx.grouped([
-    row,
-    { ...row, up: 5 },
-    { ...row, peer: "b", last_sent: 30 },
-    { ...row, peer: "c", sent: 0, address: "other", sessions: 0 },
-    { ...row, hash: "def" },
-  ]);
-  assert.equal(groups.size, 2);
-  const x = groups.get(JSON.stringify(["abc", "<file>"]));
-  assert.equal(x.sent, 30);
-  assert.equal(x.received, 12);
-  assert.equal(x.peers.size, 2);
-  assert.equal(x.addresses.size, 1);
-  assert.equal(x.sessions, 3);
-  assert.equal(x.last_sent, 30);
-  assert.equal(x.up, 5);
-  assert.ok(!ctx.fileButton(x).includes("<file>"));
+test("dismissing a focused hint releases refresh without disturbing other controls", () => {
+  const content = { contains: () => true };
+  const target = Object.assign(new Element(), {
+    dataset: { help: "Upload" },
+    matches: (selector) => selector === ".info",
+  });
+  for (const dismiss of [
+    () => events.mouseout({ target }),
+    () => events.scroll(),
+    () => events.keydown({ key: "Escape" }),
+  ]) {
+    tip.hidden = false;
+    assert.equal(ctx.contentBusy(content, target), true);
+    dismiss();
+    assert.equal(ctx.contentBusy(content, target), false);
+    assert.equal(ctx.contentBusy(content, { matches: () => false }), true);
+  }
+});
+test("CSV protects leading control characters and formulas and escapes quotes", () => {
+  for (const input of ["\ttext", "\rtext", " =1", "+1", "-1", "@name"])
+    assert.equal(ctx.csvCell(input), "\"'" + input + '"');
+  assert.equal(ctx.csvCell(-1), '"-1"');
+  assert.equal(ctx.csvCell('a"b'), '"a""b"');
+});
+test("invalid or missing peaks use a safe scale", () => {
+  for (const value of [undefined, NaN, Infinity, -Infinity, -1, 0])
+    assert.deepEqual([...ctx.chartScale(value).ticks], [1, 0]);
 });
 test("metric hints include a definition and an example", () => {
   for (const [name, pair] of Object.entries(vm.runInContext("help", ctx))) {
@@ -64,7 +74,16 @@ test("metric hints include a definition and an example", () => {
 });
 
 test("chart scales cover the peak with uniform intervals and a zero baseline", () => {
-  for (const peak of [0, 0.003, 0.5, 7, 120, 15500, 3.14e12]) {
+  for (const peak of [
+    0,
+    0.003,
+    0.5,
+    7,
+    120,
+    15500,
+    3.14e12,
+    Number.MAX_VALUE,
+  ]) {
     const { max, ticks } = ctx.chartScale(peak);
     assert.ok(max >= peak && max > 0);
     assert.equal(ticks[0], max);

@@ -15,7 +15,6 @@ import (
 var dashboardAssets embed.FS
 
 type dashboardData struct {
-	Delivery  *p2p.DeliverySnapshot  `json:"delivery,omitempty"`
 	Time      time.Time              `json:"time"`
 	Daily     []DailyHistoryPoint    `json:"daily"`
 	Names     map[string]string      `json:"names"`
@@ -40,7 +39,6 @@ func (d *Daemon) dashboardData() dashboardData {
 		sort.Slice(data.Daily, func(i, j int) bool { return data.Daily[i].Date < data.Daily[j].Date })
 	}
 	data.Torrents, data.Truncated = d.p2pEngine.DashboardInventory(5000)
-	data.Delivery = d.p2pEngine.DeliverySnapshot()
 	return data
 }
 
