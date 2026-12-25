@@ -62,3 +62,23 @@ test("metric hints include a definition and an example", () => {
   }
   assert.equal(ctx.hint("constructor"), "");
 });
+
+test("chart scales cover the peak with uniform intervals and a zero baseline", () => {
+  for (const peak of [0, 0.003, 0.5, 7, 120, 15500, 3.14e12]) {
+    const { max, ticks } = ctx.chartScale(peak);
+    assert.ok(max >= peak && max > 0);
+    assert.equal(ticks[0], max);
+    assert.equal(ticks.at(-1), 0);
+    assert.ok(ticks.length >= 2 && ticks.length <= 5);
+    const step = max / (ticks.length - 1);
+    for (let i = 1; i < ticks.length; i++)
+      assert.ok(Math.abs(ticks[i - 1] - ticks[i] - step) < step * 1e-9);
+  }
+});
+test("count charts never label fractional samples", () => {
+  for (let peak = 0; peak <= 100; peak++) {
+    const { ticks, max } = ctx.chartScale(peak, true);
+    assert.ok(ticks.every(Number.isInteger));
+    assert.ok(max >= peak && ticks.length <= 5);
+  }
+});

@@ -37,8 +37,16 @@ function bytes(n) {
 const percent = (v, total) =>
   total > 0 ? number((v * 100) / total) + "%" : "—";
 const ratio = (a, b) => (b > 0 ? number(a / b) + "×" : "—");
-const rate = (v) =>
-  number((v * (prefs.units === "Mbps" ? 8 : 1)) / 1e6) + " " + prefs.units;
+function precise(value) {
+  return value > 0 && value < 0.1
+    ? value.toLocaleString("en-US", { maximumSignificantDigits: 3 })
+    : number(value);
+}
+const bytesPerRateUnit = () => (prefs.units === "Mbps" ? 125000 : 1000000);
+function rate(v) {
+  const value = v / bytesPerRateUnit();
+  return precise(value) + " " + prefs.units;
+}
 const pair = (k, v) =>
   `<div class="row rule wide"><small>${esc(k)}${hint(k)}</small><b>${esc(v)}</b></div>`;
 const panel = (name, html) =>
@@ -233,8 +241,17 @@ function navigate() {
 }
 function chart(lines, labels, type = "Area", colorStart = 0) {
   if (!labels.length) return "<p>Waiting for samples…</p>";
-  let max = Math.max(1, ...lines.flatMap((l) => l.values)),
-    n = labels.length;
+  const peak = Math.max(...lines.flatMap((l) => l.values));
+  const { name, fmt } = lines[0];
+  // Choose rounded steps in the displayed units, then plot raw values.
+  const unit = fmt === rate ? bytesPerRateUnit() : 1;
+  const scaleValues = chartScale(
+    peak / unit,
+    fmt === bytes || ["Connections", "Goroutines", "Samples"].includes(name),
+  );
+  const max = scaleValues.max * unit;
+  const ticks = scaleValues.ticks.map((v) => v * unit);
+  const n = labels.length;
   let legend =
     '<div class="legend">' +
     lines
@@ -244,7 +261,7 @@ function chart(lines, labels, type = "Area", colorStart = 0) {
       )
       .join("") +
     "</div>";
-  let axis = `<div class="row muted"><span>${esc(labels[0])}</span><span>Peak${hint("Peak")} ${esc(lines[0].fmt(Math.max(...lines.flatMap((l) => l.values))))}</span><span>${esc(labels.at(-1))}</span></div>`;
+  let axis = `<div class="row muted"><span>${esc(labels[0])}</span><span>Peak${hint("Peak")} ${esc(fmt(peak))}</span><span>${esc(labels.at(-1))}</span></div>`;
   let tooltip = (i) =>
     esc(
       labels[i] +
@@ -254,6 +271,7 @@ function chart(lines, labels, type = "Area", colorStart = 0) {
   if (type === "Heatmap")
     return (
       legend +
+      `<div class="color-key">${esc(fmt(0))}<span></span>${esc(fmt(max))}</div>` +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(24px,1fr));gap:4px;margin:16px 0">' +
       lines[0].values
         .map(
@@ -266,7 +284,13 @@ function chart(lines, labels, type = "Area", colorStart = 0) {
     );
   let x = (i) => (n === 1 ? 500 : (i * 1000) / (n - 1)),
     y = (v) => 202 - (198 * v) / max;
-  let svg = [4, 54, 104, 154, 202]
+  const scale = ticks
+    .map(
+      (v) => `<span style="top:${(100 * y(v)) / 210}%">${esc(fmt(v))}</span>`,
+    )
+    .join("");
+  let svg = ticks
+    .map(y)
     .map(
       (h) => `<path d="M0 ${h}h1000" stroke="#303038" stroke-dasharray="4 5"/>`,
     )
@@ -288,7 +312,7 @@ function chart(lines, labels, type = "Area", colorStart = 0) {
   });
   return (
     legend +
-    `<div class="plot"><svg viewBox="0 0 1000 210" preserveAspectRatio="none">${svg}${labels.map((_, i) => `<rect x="${(i * 1000) / n}" width="${1000 / n}" height="210" fill="transparent" class="hit"><title>${tooltip(i)}</title></rect>`).join("")}</svg></div>` +
+    `<div class="plot"><div class="scale">${scale}</div><svg viewBox="0 0 1000 210" preserveAspectRatio="none">${svg}${labels.map((_, i) => `<rect x="${(i * 1000) / n}" width="${1000 / n}" height="210" fill="transparent" class="hit"><title>${tooltip(i)}</title></rect>`).join("")}</svg></div>` +
     axis
   );
 }
@@ -492,7 +516,7 @@ function series(labels, values, name, fmt, mode) {
     values = values.map((v) => (total += v));
   }
   if (mode === "Histogram" && values.length) {
-    let max = Math.max(1, ...values),
+    let max = Math.max(...values) || 1,
       bins = Array(12).fill(0);
     values.forEach((x) => bins[Math.min(11, Math.floor((x / max) * 12))]++);
     labels = bins.map(
@@ -540,11 +564,15 @@ function historyView() {
       a.map((x) => clock(x.time)),
       a.map((x) => x[f.metric]),
       f.metric,
-      f.metric.endsWith("speed")
-        ? (v) => bytes(v) + "/s"
-        : ["RSS", "Go heap"].includes(f.metric)
-          ? bytes
-          : number,
+      f.metric === "CPU %"
+        ? (v) => precise(v) + "%"
+        : f.metric.endsWith("IOPS")
+          ? (v) => precise(v) + " IOPS"
+          : f.metric.endsWith("speed")
+            ? (v) => (v < 1 ? precise(v) + " B" : bytes(v)) + "/s"
+            : ["RSS", "Go heap"].includes(f.metric)
+              ? bytes
+              : number,
       f.chart,
     );
     note =

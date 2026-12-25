@@ -717,3 +717,20 @@ function runTable(rows) {
     button("export", "Session CSV ↓", "runs")
   );
 }
+
+// Use the same values for the plotted grid and the HTML labels. Keeping text
+// outside the stretched SVG preserves its size on narrow and split charts.
+function chartScale(peak, whole = false) {
+  if (!peak) return { max: 1, ticks: [1, 0] };
+  const target = peak / 4;
+  const magnitude = 10 ** Math.floor(Math.log10(target));
+  const step =
+    [1, 2, 2.5, 5, 10]
+      .map((n) => n * magnitude)
+      .find((n) => n >= target && (!whole || Number.isInteger(n))) || 1;
+  const count = Math.max(1, Math.ceil(peak / step));
+  return {
+    max: count * step,
+    ticks: Array.from({ length: count + 1 }, (_, i) => (count - i) * step),
+  };
+}

@@ -507,10 +507,31 @@ nav button {
   margin: 23px 0 12px;
 }
 .scale {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  flex: none;
+  color: var(--dim);
+  font-size: 11px;
+  white-space: nowrap;
   text-align: right;
+}
+.scale span {
+  grid-area: 1/1;
+  position: relative;
+  height: fit-content;
+  transform: translateY(-50%);
+}
+.color-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.color-key span {
+  width: min(40%, 180px);
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, rgba(56, 189, 248, 0.08), var(--blue));
 }
 .plot svg {
   min-width: 0;
